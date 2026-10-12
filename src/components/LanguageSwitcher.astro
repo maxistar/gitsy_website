@@ -1,53 +1,115 @@
 ---
 const currentPath = Astro.url.pathname;
-const isRussian = currentPath.startsWith('/ru');
-const isGerman = currentPath.startsWith('/de');
+type Locale = 'en' | 'ru' | 'de';
 
-// Get the corresponding path in other languages
-function getEnglishPath(path: string) {
-  if (path.startsWith('/ru')) {
-    return path.replace('/ru', '') || '/';
-  } else if (path.startsWith('/de')) {
-    return path.replace('/de', '') || '/';
-  } else {
-    return path;
-  }
+const localizedRoutes: Record<Locale, Set<string>> = {
+  en: new Set([
+    '/',
+    '/about',
+    '/download',
+    '/documentation',
+    '/contact',
+    '/privacy',
+    '/faq',
+    '/roadmap',
+    '/terms',
+    '/docs/index',
+    '/docs/step-by-step',
+    '/docs/github',
+    '/docs/gitlab',
+    '/docs/closedtesting'
+  ]),
+  ru: new Set([
+    '/',
+    '/about',
+    '/download',
+    '/documentation',
+    '/contact',
+    '/privacy',
+    '/faq',
+    '/roadmap',
+    '/terms',
+    '/docs/step-by-step',
+    '/docs/github',
+    '/docs/gitlab',
+    '/docs/closedtesting'
+  ]),
+  de: new Set([
+    '/',
+    '/about',
+    '/download',
+    '/documentation',
+    '/contact',
+    '/privacy',
+    '/faq',
+    '/roadmap',
+    '/docs/gitlab',
+    '/docs/closedtesting'
+  ])
+};
+
+function normalizePath(path: string) {
+  const normalized = path.replace(/\/+$/, '');
+  return normalized || '/';
 }
 
-function getRussianPath(path: string) {
-  if (path.startsWith('/de')) {
-    return path.replace('/de', '/ru');
-  } else if (path.startsWith('/ru')) {
-    return path;
-  } else {
-    return '/ru' + path;
+function getCurrentLocale(path: string): Locale {
+  if (/^\/ru(?:\/|$)/.test(path)) {
+    return 'ru';
   }
+
+  if (/^\/de(?:\/|$)/.test(path)) {
+    return 'de';
+  }
+
+  return 'en';
 }
 
-function getGermanPath(path: string) {
-  if (path.startsWith('/ru')) {
-    return path.replace('/ru', '/de');
-  } else if (path.startsWith('/de')) {
-    return path;
-  } else {
-    return '/de' + path;
-  }
+function getCanonicalPath(path: string) {
+  return normalizePath(path.replace(/^\/(?:ru|de)(?=\/|$)/, ''));
 }
 
-const englishPath = getEnglishPath(currentPath);
-const russianPath = getRussianPath(currentPath);
-const germanPath = getGermanPath(currentPath);
+function getLocaleHome(locale: Locale) {
+  return locale === 'en' ? '/' : `/${locale}`;
+}
+
+function getLocalizedPath(locale: Locale) {
+  const currentLocale = getCurrentLocale(currentPath);
+  const canonicalPath = getCanonicalPath(currentPath);
+
+  if (locale === currentLocale || localizedRoutes[locale].has(canonicalPath)) {
+    if (locale === 'en') {
+      return canonicalPath;
+    }
+
+    return canonicalPath === '/' ? `/${locale}` : `/${locale}${canonicalPath}`;
+  }
+
+  return getLocaleHome(locale);
+}
+
+const currentLocale = getCurrentLocale(currentPath);
+const isRussian = currentLocale === 'ru';
+const isGerman = currentLocale === 'de';
+const englishPath = getLocalizedPath('en');
+const russianPath = getLocalizedPath('ru');
+const germanPath = getLocalizedPath('de');
 ---
 
 <div class="language-switcher">
   <div class="dropdown">
-    <button class="dropdown-toggle" id="language-dropdown">
+    <button
+      class="dropdown-toggle"
+      type="button"
+      aria-haspopup="menu"
+      aria-expanded="false"
+    >
       {!isRussian && !isGerman ? '🇺🇸 EN' : isRussian ? '🇷🇺 RU' : '🇩🇪 DE'}
       <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
         <path d="M6 8L2 4h8L6 8z"/>
       </svg>
     </button>
-    <div class="dropdown-menu" id="language-menu">
+    <div class="dropdown-menu" role="menu">
       <a 
         href={englishPath} 
         class={`dropdown-item ${!isRussian && !isGerman ? 'active' : ''}`}
@@ -189,29 +251,52 @@ const germanPath = getGermanPath(currentPath);
 
 <script>
   document.addEventListener('DOMContentLoaded', () => {
-    const dropdown = document.querySelector('.dropdown');
-    const dropdownToggle = document.getElementById('language-dropdown');
-    const dropdownMenu = document.getElementById('language-menu');
-    
-    if (dropdownToggle && dropdown) {
-      dropdownToggle.addEventListener('click', (e) => {
-        e.stopPropagation();
-        dropdown.classList.toggle('open');
-      });
-      
-      // Close dropdown when clicking outside
-      document.addEventListener('click', (e) => {
-        if (!dropdown.contains(e.target)) {
-          dropdown.classList.remove('open');
+    const switchers = Array.from(document.querySelectorAll('.language-switcher'));
+
+    const closeSwitcher = (switcher) => {
+      const dropdown = switcher.querySelector('.dropdown');
+      const toggle = switcher.querySelector('.dropdown-toggle');
+
+      dropdown?.classList.remove('open');
+      toggle?.setAttribute('aria-expanded', 'false');
+    };
+
+    const closeOtherSwitchers = (currentSwitcher) => {
+      switchers.forEach((switcher) => {
+        if (switcher !== currentSwitcher) {
+          closeSwitcher(switcher);
         }
       });
-      
-      // Close dropdown when pressing Escape
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          dropdown.classList.remove('open');
-        }
+    };
+
+    switchers.forEach((switcher) => {
+      const dropdown = switcher.querySelector('.dropdown');
+      const toggle = switcher.querySelector('.dropdown-toggle');
+
+      if (!dropdown || !toggle) {
+        return;
+      }
+
+      toggle.addEventListener('click', (event) => {
+        event.stopPropagation();
+        closeOtherSwitchers(switcher);
+        const isOpen = dropdown.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
       });
-    }
+    });
+
+    document.addEventListener('click', (event) => {
+      const target = event.target;
+
+      if (target instanceof Node && !switchers.some((switcher) => switcher.contains(target))) {
+        switchers.forEach(closeSwitcher);
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        switchers.forEach(closeSwitcher);
+      }
+    });
   });
 </script>
