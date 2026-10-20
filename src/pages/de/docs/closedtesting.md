@@ -6,7 +6,7 @@ title: Geschlossener Test von GitSy
 
 # Geschlossener Test von GitSy
 
-Stand Dezember 2024 verlangt Google, dass Entwickler mit persönlichen Konten, die nach dem 13. November 2023 erstellt wurden, einen geschlossenen Test mit mindestens 12 Testern über einen Zeitraum von 14 Tagen durchführen.
+Für persönliche Google-Play-Entwicklerkonten, die nach dem 13. November 2023 erstellt wurden, verlangt Google einen geschlossenen Test mit mindestens 12 Testern, die 14 Tage lang durchgehend angemeldet bleiben, bevor Produktionszugriff beantragt werden kann.
 
 ## Wie nimmt man am geschlossenen Test teil?
 
@@ -14,7 +14,7 @@ GitSy wird derzeit über den Google-Play-Track `alpha` für geschlossene Tests v
 
 1. Öffne die Testanmeldeseite: https://play.google.com/apps/testing/me.maxistar.gitsy und bestätige deine Teilnahme.
 2. Installiere die GitSy-App aus dem Play Store: https://play.google.com/store/apps/details?id=me.maxistar.gitsy
-3. Technische Release-Dateien und Prüfsummen: https://github.com/maxistar/gitsy/releases/tag/v0.1.3
+3. Technische Release-Dateien und Prüfsummen: https://github.com/maxistar/gitsy/releases/tag/v0.1.4
 
 Vielen Dank für deine Unterstützung!
 

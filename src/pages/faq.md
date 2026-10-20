@@ -81,6 +81,10 @@ Conflict handling currently depends on Git/JGit behavior during synchronization.
 
 Keep GitSy open while synchronization is running. If Android stops the app, GitSy may warn that the previous operation did not finish. Review the selected folder and remote repository before synchronizing again, especially if the same files were changed elsewhere.
 
+> Why does GitSy ask for notification permission before a manual sync?
+
+On Android 13 and newer, GitSy can ask for notification permission before a manual clone or synchronization so you can see its progress. If you decline the permission or notifications are unavailable, GitSy still starts the requested work; open GitSy's notification settings later to restore progress visibility.
+
 ## Files, Storage, and Privacy
 
 > Which file types can GitSy synchronize?

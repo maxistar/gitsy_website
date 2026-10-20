@@ -81,6 +81,10 @@ Die Konfliktbehandlung hängt derzeit vom Verhalten von Git/JGit während der Sy
 
 Lasse GitSy während der Synchronisation geöffnet. Wenn Android die App beendet, kann GitSy darauf hinweisen, dass der vorherige Vorgang nicht abgeschlossen wurde. Prüfe den ausgewählten Ordner und das entfernte Repository vor einer erneuten Synchronisation, besonders wenn dieselben Dateien an anderer Stelle geändert wurden.
 
+> Warum fragt GitSy vor einer manuellen Synchronisation nach der Benachrichtigungsberechtigung?
+
+Unter Android 13 und neuer kann GitSy vor einem manuellen Klonen oder Synchronisieren nach der Benachrichtigungsberechtigung fragen, damit du den Fortschritt siehst. Wenn du die Berechtigung ablehnst oder Benachrichtigungen nicht verfügbar sind, startet GitSy die angeforderte Arbeit trotzdem; öffne später die Benachrichtigungseinstellungen von GitSy, um die Fortschrittsanzeige wiederherzustellen.
+
 ## Dateien, Speicherung und Datenschutz
 
 > Welche Dateitypen kann GitSy synchronisieren?
