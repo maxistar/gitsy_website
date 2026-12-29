@@ -32,6 +32,12 @@ jobs:
         cache: 'npm'
     - run: npm ci
     - run: npm run build --if-present
+      env:
+        GITSY_APP_SHA256: ${{ vars.GITSY_APP_SHA256 }}
+    - name: Verify Android App Links output
+      run: |
+        test -f dist/oauth/gitlab/callback/index.html
+        node -e "const [link] = require('./dist/.well-known/assetlinks.json'); if (!link.target.sha256_cert_fingerprints.length) process.exit(1)"
 
     # Setup Pages
     - name: Setup Pages
