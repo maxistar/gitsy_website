@@ -41,6 +41,7 @@ import Footer from '../../components/Footer.astro';
               <li><strong>SSH-Authentifizierungsdaten:</strong> Der anwendungsweite private Schlüssel und, falls Sie ihn speichern möchten, seine Passphrase für SSH-Projekte sowie vertrauenswürdige SSH-Host-Identitäten</li>
 	              <li><strong>Ordnerinhalt:</strong> Die Dateien im zur Synchronisation ausgewählten Ordner, lokal und in Ihrem Git-Repository gespeichert</li>
               <li><strong>App-Einstellungen:</strong> Ihre Präferenzen und Konfigurationseinstellungen in der App</li>
+              <li><strong>OAuth-Konten:</strong> GitHub.com- oder GitLab.com-Kontoidentifikatoren und Zugangsdaten des Anbieters, um zugängliche Repositories aufzulisten und das ausgewählte Repository zu synchronisieren</li>
             </ul>
 
             <h3>2.2 Automatisch gesammelte Informationen</h3>
@@ -88,6 +89,7 @@ import Footer from '../../components/Footer.astro';
 	              <li>HTTPS-Git-Datenverkehr nutzt die Sicherheit von HTTPS und Ihres Git-Hosting-Anbieters</li>
               <li>HTTPS-Anmeldedaten werden mit Plattform-Sicherheitsfunktionen sicher auf Ihrem Gerät gespeichert</li>
               <li>Private SSH-Schlüssel und gespeicherte Passphrasen liegen in geschütztem app-privatem Speicher; GitSy fordert Sie auf, den Fingerprint eines unbekannten SSH-Hosts zu bestätigen, und speichert vertrauenswürdige Host-Identitäten auf Ihrem Gerät</li>
+              <li>OAuth-Autorisierung und Repository-Anfragen gehen direkt an den Anbieter. GitHub gewährt Zugriff über GitHub-App-Installationen auf freigegebene Repositories; GitLab fordert <code>read_api</code> und <code>write_repository</code> an. OAuth-Zugangsdaten werden auf dem Gerät mit Android Keystore verschlüsselt und aus Sicherungen ausgeschlossen. Das Trennen eines Kontos entfernt lokale Zugangsdaten; Berechtigungen können auch beim Anbieter verwaltet werden.</li>
 	              <li>Wir betreiben kein gehostetes Notiz-Backend für Ihre synchronisierten Dateien</li>
             </ul>
           </div>

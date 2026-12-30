@@ -173,11 +173,13 @@ import Footer from '../../components/Footer.astro';
             <section id="authentication" class="doc-section">
               <h2>Authentifizierung</h2>
               <p>
-                Wähle die Authentifizierung passend zur Repository-URL: HTTPS verwendet einen Kontonamen und ein Personal Access Token, SSH einen in GitSy eingerichteten privaten Schlüssel.
+                Verbinde GitHub.com oder GitLab.com per OAuth oder nutze manuelles HTTPS mit Zugriffstoken oder SSH mit privatem Schlüssel. Manuelles HTTPS und SSH unterstützen auch kompatible selbst gehostete Git-Server.
               </p>
+	              <h3>GitHub und GitLab OAuth</h3>
+	              <p>Verbinde dein Konto in GitSy und wähle ein Repository mit Schreibzugriff. GitHub verwendet einen Gerätecode und GitHub-App-Zugriff auf ausgewählte Repositories; GitLab verwendet die Browser-Autorisierung mit <code>read_api</code> und <code>write_repository</code>. Verbinde bei abgelaufenem oder widerrufenem Zugriff dasselbe Konto erneut. Siehe die Anleitungen für <a href="/de/docs/github/">GitHub</a> und <a href="/de/docs/gitlab/">GitLab</a>.</p>
               
-              <h3>Personal Access Token (Empfohlen)</h3>
-              <p>Die sicherste Methode ist die Verwendung eines Personal Access Tokens:</p>
+              <h3>Manuelles HTTPS mit Zugriffstoken</h3>
+              <p>Verwende für manuelles HTTPS ein persönliches Zugriffstoken:</p>
               <ol>
                 <li>Gehe zu den Einstellungen deines Git-Anbieters</li>
                 <li>Generiere einen neuen Personal Access Token</li>
@@ -187,11 +189,11 @@ import Footer from '../../components/Footer.astro';
               
 	              <div class="tip-box">
                 <h4>🔒 Sicherheitstipp</h4>
-                <p>Verwende immer Personal Access Tokens anstelle von Passwörtern. Sie sind sicherer und können bei Bedarf einfach widerrufen werden.</p>
+                <p>Verwende bei manuellem HTTPS ein Zugriffstoken statt des Kontopassworts. Halte das Token geheim und widerrufe es bei Offenlegung.</p>
               </div>
 
               <h3>Privater SSH-Schlüssel</h3>
-              <p>Importiere in den Einstellungen einen RSA- oder Ed25519-Privatschlüssel, den GitSy für alle SSH-Projekte verwendet. Wähle beim Hinzufügen des Repositorys SSH-Schlüssel-Authentifizierung und gib entweder eine SCP-ähnliche URL oder eine kanonische <code>ssh://</code>-URL ein.</p>
+              <p>Importiere oder erstelle in den Einstellungen einen RSA- oder Ed25519-Schlüssel für alle SSH-Projekte und hinterlege den öffentlichen Schlüssel beim Git-Host. Wähle SSH und gib eine SCP-ähnliche oder <code>ssh://</code>-URL ein. GitSy kann einen erzeugten privaten Schlüssel nicht exportieren oder wiederherstellen: Erstelle nach Verlust der App-Daten einen neuen Schlüssel und hinterlege dessen öffentlichen Schlüssel erneut.</p>
               <p>Wenn GitSy sich erstmals mit einem SSH-Host verbindet, prüfe Host, Port, Algorithmus und den angezeigten SHA-256-Fingerprint, bevor du ihm vertraust. GitSy merkt sich passende vertrauenswürdige Host-Schlüssel und warnt bei Änderungen.</p>
             </section>
 
@@ -206,7 +208,9 @@ import Footer from '../../components/Footer.astro';
 	              <ul>
 	                <li><strong>Repository synchronisieren:</strong> Sync für ein konfiguriertes Projekt starten</li>
 	                <li><strong>Alle synchronisieren:</strong> Alle konfigurierten Projekte einreihen</li>
-	                <li><strong>Periodische Prüfung:</strong> Beim Öffnen der App können bereite Projekte älter als eine Stunde eingereiht werden</li>
+	                <li><strong>Beim Start:</strong> Wähle Nie, Bei veraltetem Stand fragen, Bei veraltetem Stand oder Immer. Das Intervall beträgt 15 Minuten, 1, 6 oder 24 Stunden; standardmäßig fragt GitSy bei Projekten älter als eine Stunde.</li>
+	                <li><strong>Täglich:</strong> Wähle eine lokale Uhrzeit; Android führt die Arbeit nach Möglichkeit aus, daher kann sie später starten.</li>
+	                <li><strong>Startbildschirm-Widget:</strong> Synchronisiere alle Projekte und sieh Fortschritt und Ergebnis. Offline-Aufträge werden nicht vorgemerkt: Tippe nach Wiederherstellung der Verbindung erneut.</li>
 	              </ul>
 	              
 	              <h3>Was Sync macht</h3>
@@ -257,7 +261,6 @@ import Footer from '../../components/Footer.astro';
 	              <ul>
 	                <li>Markdown-Vorschau und Bearbeitungshilfen</li>
 	                <li>Suche, Tags, Favoriten und Filter</li>
-	                <li>OAuth-Authentifizierung</li>
 	                <li>Export- und Teilen-Funktionen in der App</li>
 	              </ul>
 	            </section>

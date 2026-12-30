@@ -171,10 +171,12 @@ import Layout from '../layouts/Layout.astro';
 
             <section id="authentication" class="doc-section">
               <h2>Authentication</h2>
-	              <p>Choose the authentication method that matches your repository URL: HTTPS uses an account name and personal access token, while SSH uses a private key configured in GitSy.</p>
+	              <p>Connect GitHub.com or GitLab.com with OAuth, or use manual HTTPS with a personal access token or SSH with a private key. Manual HTTPS and SSH also support compatible self-hosted Git servers.</p>
+	              <h3>GitHub and GitLab OAuth</h3>
+	              <p>In GitSy, connect your provider account and select a writable repository. GitHub uses a device code and GitHub App access to selected repositories; GitLab uses browser authorization requesting <code>read_api</code> and <code>write_repository</code>. If authorization expires or is revoked, reconnect the same account. See the <a href="/docs/github/">GitHub</a> and <a href="/docs/gitlab/">GitLab</a> guides.</p>
               
-              <h3>Personal Access Token (Recommended)</h3>
-              <p>The most secure method is using a personal access token:</p>
+              <h3>Manual HTTPS with a personal access token</h3>
+              <p>For manual HTTPS, use a personal access token:</p>
               <ol>
                 <li>Go to your Git provider's settings</li>
                 <li>Generate a new personal access token</li>
@@ -184,11 +186,11 @@ import Layout from '../layouts/Layout.astro';
               
 	              <div class="tip-box">
 	                <h4>🔒 Security Tip</h4>
-	                <p>Always use personal access tokens instead of passwords. They're more secure and can be easily revoked if needed.</p>
+	                <p>For manual HTTPS, use a personal access token instead of your account password. Keep the token secret and revoke it if exposed.</p>
 	              </div>
 
               <h3>SSH Private Key</h3>
-              <p>In Settings, import one RSA or Ed25519 private key for GitSy to use with all SSH projects. Then select SSH key authentication when adding the repository and enter either an SCP-like URL or a canonical <code>ssh://</code> URL.</p>
+              <p>In Settings, import or generate one RSA or Ed25519 private key for all SSH projects and register its public key with your Git host. Then select SSH key authentication and enter an SCP-like or canonical <code>ssh://</code> URL. GitSy cannot export or recover a generated private key; after loss of app data, generate a replacement and register its public key again.</p>
               <p>When GitSy connects to a new SSH host for the first time, verify its displayed host, port, algorithm, and SHA-256 fingerprint before trusting it. GitSy remembers a trusted matching host key and warns if it changes.</p>
 	            </section>
 
@@ -203,7 +205,9 @@ import Layout from '../layouts/Layout.astro';
 	              <ul>
 	                <li><strong>Sync repository:</strong> Run sync for one configured project</li>
 	                <li><strong>Sync all:</strong> Queue all configured projects for sync</li>
-	                <li><strong>Periodic check:</strong> When the app opens, ready projects older than one hour may be queued for sync</li>
+	                <li><strong>On startup:</strong> Choose Never, Ask if stale, If stale, or Always. For stale modes choose 15 minutes, 1, 6, or 24 hours; by default GitSy asks before syncing projects older than one hour.</li>
+	                <li><strong>Daily schedule:</strong> Optionally select a local time; Android runs the job on a best-effort basis and it may start late.</li>
+	                <li><strong>Home-screen widget:</strong> Sync all projects and see progress and results without opening the app. Offline requests are not deferred; tap again after reconnecting.</li>
 	              </ul>
 	              
 	              <h3>What Sync Does</h3>
@@ -254,7 +258,6 @@ import Layout from '../layouts/Layout.astro';
 	              <ul>
 	                <li>Markdown preview and editing helpers</li>
 	                <li>Search, tags, favorites, and filters</li>
-	                <li>OAuth authentication</li>
 	                <li>In-app export and sharing tools</li>
 	              </ul>
 	            </section>

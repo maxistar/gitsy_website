@@ -4,6 +4,10 @@ title: Creating a GitHub Repository and Setting Up HTTPS Access
 ---
 
 
+## Connect with OAuth
+
+In GitSy, connect GitHub.com and follow the device-code instructions in your browser. Install or configure the GitHub App for the repositories you want to use, then select a repository with write access. If access is revoked or expires, reconnect the same account. Manual HTTPS with a personal token or SSH are alternatives.
+
 ## Creating a Repository
 
 1. Go to [GitHub](https://github.com) and sign in to your account

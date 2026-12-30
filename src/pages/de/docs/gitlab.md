@@ -3,6 +3,10 @@ layout: ../../../layouts/MarkdownLayout.astro
 title: Privates GitLab-Repository erstellen und HTTPS-Zugang einrichten
 ---
 
+## Über OAuth verbinden
+
+Verbinde GitLab.com in GitSy und bestätige den Zugriff im Browser. GitSy fordert `read_api` für die Liste zugänglicher Projekte und `write_repository` für die Synchronisation an; wähle ein Projekt mit Schreibzugriff. Verbinde bei abgelaufenem oder widerrufenem Zugriff dasselbe Konto erneut. Manuelles HTTPS mit Token und SSH sind auch für kompatible selbst gehostete Server Alternativen.
+
 ## Privates Repository erstellen
 
 1. Öffne [GitLab](https://gitlab.com) und melde dich an.
@@ -52,11 +56,11 @@ title: Privates GitLab-Repository erstellen und HTTPS-Zugang einrichten
 Repository klonen:
 
 ```bash
-git clone https://DEIN_BENUTZERNAME:DEIN_TOKEN@gitlab.com/DEIN_BENUTZERNAME/DEIN_PROJEKT.git
+git clone https://gitlab.com/DEIN_BENUTZERNAME/DEIN_PROJEKT.git
 ```
 
 Repository pushen:
 
 ```bash
-git push https://DEIN_BENUTZERNAME:DEIN_TOKEN@gitlab.com/DEIN_BENUTZERNAME/DEIN_PROJEKT.git
+git push https://gitlab.com/DEIN_BENUTZERNAME/DEIN_PROJEKT.git
 ```

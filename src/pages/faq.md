@@ -29,7 +29,7 @@ When you add a project, GitSy clones the repository and copies its contents into
 
 > Which Git services are supported?
 
-GitSy supports HTTPS repositories with username/token authentication and SSH repositories with a private key. GitHub, GitLab, and compatible self-hosted Git servers are documented options. See the [repository setup documentation](/documentation/#repositories) for URL examples.
+GitSy supports OAuth for GitHub.com and GitLab.com, manual HTTPS with a username and token, and SSH with a private key. Compatible self-hosted Git servers can use manual HTTPS or SSH. See the [repository setup documentation](/documentation/#authentication).
 
 > Can I use an existing repository?
 
@@ -37,11 +37,11 @@ Yes. Enter its HTTPS or SSH clone URL and select an empty Android folder. GitSy 
 
 > Does GitSy support SSH repository URLs?
 
-Yes. In Settings, import one RSA or Ed25519 private key, then select SSH key authentication when you add a project. GitSy accepts SCP-like URLs such as <code>git@host:owner/repository.git</code> and canonical <code>ssh://</code> URLs. Confirm the displayed host fingerprint on the first connection; OAuth authentication is still planned. See the [repository setup documentation](/documentation/#authentication) for details.
+Yes. Import or generate one RSA or Ed25519 private key in Settings and select SSH key authentication when adding a project. GitSy accepts SCP-like URLs such as <code>git@host:owner/repository.git</code> and canonical <code>ssh://</code> URLs. Register the public key with your host and verify its fingerprint on first connection. GitSy cannot export or recover a generated private key; if app data is lost, generate a replacement and register its public key. See the [setup documentation](/documentation/#authentication).
 
 > Why can I not use my GitHub or GitLab account password?
 
-GitHub and GitLab require a personal access token for HTTPS Git operations. Enter your account name as the username and the token as the password. Follow the [GitHub guide](/docs/github/) or [GitLab guide](/docs/gitlab/) for provider-specific setup.
+For manual HTTPS, use a personal access token instead of an account password. Alternatively, connect GitHub.com or GitLab.com with OAuth without creating a token manually. See the [GitHub guide](/docs/github/) or [GitLab guide](/docs/gitlab/).
 
 > Which permissions does my access token need?
 
@@ -61,6 +61,12 @@ GitSy copies changes from the selected Android folder to its internal Git workin
 
 You can manually synchronize one project or all projects. When GitSy opens, it may also queue ready projects according to your startup setting. In Settings you can optionally enable daily background synchronization and choose a local time (02:00 by default). Android runs scheduled work on a best-effort basis, so it may start later; a network connection is required. Each project gets at most one attempt per daily run, and errors that need authentication, SSH, or folder-access changes remain visible in GitSy for you to resolve.
 
+Startup modes are Never, Ask if stale, If stale, and Always. The default asks before syncing projects older than one hour; the stale interval can be set to 15 minutes, 1, 6, or 24 hours.
+
+> Can I sync from the home screen?
+
+Add the GitSy widget to start sync-all and see progress and results. An offline request does not retry automatically: tap again after reconnecting.
+
 > Can I edit files while offline?
 
 Yes. You can edit files in the selected folder while offline. GitSy needs a network connection when you synchronize with the remote repository.
@@ -79,7 +85,7 @@ Conflict handling currently depends on Git/JGit behavior during synchronization.
 
 > What should I do if synchronization is interrupted?
 
-Keep GitSy open while synchronization is running. If Android stops the app, GitSy may warn that the previous operation did not finish. Review the selected folder and remote repository before synchronizing again, especially if the same files were changed elsewhere.
+Synchronization can continue while the app screen is closed. If an operation is interrupted, GitSy may warn that it did not finish. Review the selected folder and remote repository before synchronizing again, especially if the same files were changed elsewhere.
 
 > Why does GitSy ask for notification permission before a manual sync?
 

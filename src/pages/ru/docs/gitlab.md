@@ -6,6 +6,10 @@ title: Создание приватного репозитория GitLab и н
 
 
 
+## Подключение через OAuth
+
+В GitSy подключите GitLab.com и подтвердите доступ в браузере. GitSy запрашивает `read_api` для списка доступных проектов и `write_repository` для синхронизации; выберите проект с правом записи. Если доступ истёк или отозван, подключите тот же аккаунт заново. Ручной HTTPS с токеном и SSH доступны также для совместимых собственных серверов.
+
 ## Создание приватного репозитория
 
 1. Перейдите на [GitLab](https://gitlab.com) и войдите в свой аккаунт
@@ -29,13 +33,14 @@ title: Создание приватного репозитория GitLab и н
    - При клонировании или отправке в репозиторий используйте следующий формат:
 
    ```bash
-   https://YOUR_USERNAME:YOUR_TOKEN@gitlab.com/YOUR_USERNAME/YOUR_PROJECT.git
+   https://gitlab.com/YOUR_USERNAME/YOUR_PROJECT.git
    ```
 
    - Замените:
      - `YOUR_USERNAME` на ваше имя пользователя GitLab
-     - `YOUR_TOKEN` на ваш токен доступа
      - `YOUR_PROJECT` на имя вашего проекта
+
+   Введите токен в поле учётных данных GitSy, а не в URL или командную строку.
 
 ## Важные замечания
 
@@ -50,11 +55,11 @@ title: Создание приватного репозитория GitLab и н
 - Клонирование репозитория:
 
 ```bash
-git clone https://YOUR_USERNAME:YOUR_TOKEN@gitlab.com/YOUR_USERNAME/YOUR_PROJECT.git
+git clone https://gitlab.com/YOUR_USERNAME/YOUR_PROJECT.git
 ```
 
 - Отправка в репозиторий:
 
 ```bash
-git push https://YOUR_USERNAME:YOUR_TOKEN@gitlab.com/YOUR_USERNAME/YOUR_PROJECT.git
+git push https://gitlab.com/YOUR_USERNAME/YOUR_PROJECT.git
 ```

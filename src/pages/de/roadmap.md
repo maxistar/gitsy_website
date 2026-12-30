@@ -6,7 +6,7 @@ title: Roadmap
 ## Roadmap
 
 - [x] MVP erstellen
-- [ ] Repository über OAuth verbinden
+- [x] GitHub.com- und GitLab.com-Repositories über OAuth verbinden
 - [x] Konfigurierbare zeitgesteuerte Synchronisation
 - [ ] Erweiterte Notizverwaltung in der App
 - [ ] Markdown-Vorschau und Bearbeitungshilfen

@@ -29,7 +29,7 @@ Beim Hinzufügen eines Projekts klont GitSy das Repository und kopiert dessen In
 
 > Welche Git-Dienste werden unterstützt?
 
-GitSy unterstützt HTTPS-Repositories mit Benutzername/Token-Authentifizierung und SSH-Repositories mit privatem Schlüssel. GitHub, GitLab und kompatible selbst gehostete Git-Server sind dokumentierte Optionen. URL-Beispiele findest du in der [Dokumentation zur Repository-Einrichtung](/de/documentation/#repositories).
+GitSy unterstützt OAuth für GitHub.com und GitLab.com, manuelles HTTPS mit Benutzername und Token sowie SSH mit privatem Schlüssel. Kompatible selbst gehostete Git-Server lassen sich manuell über HTTPS oder SSH verbinden. Mehr dazu in der [Dokumentation](/de/documentation/#authentication).
 
 > Kann ich ein bestehendes Repository verwenden?
 
@@ -37,11 +37,11 @@ Ja. Gib seine HTTPS- oder SSH-Klon-URL ein und wähle einen leeren Android-Ordne
 
 > Unterstützt GitSy SSH-Repository-URLs?
 
-Ja. Importiere in den Einstellungen einen RSA- oder Ed25519-Privatschlüssel und wähle beim Hinzufügen eines Projekts SSH-Schlüssel-Authentifizierung. GitSy akzeptiert SCP-ähnliche URLs wie <code>git@host:owner/repository.git</code> und kanonische <code>ssh://</code>-URLs. Bestätige beim ersten Verbindungsaufbau den angezeigten Host-Fingerprint; OAuth-Authentifizierung ist weiterhin geplant. Details stehen in der [Dokumentation zur Repository-Einrichtung](/de/documentation/#authentication).
+Ja. Importiere oder erstelle in den Einstellungen einen RSA- oder Ed25519-Schlüssel und wähle beim Hinzufügen eines Projekts SSH. GitSy unterstützt SCP-ähnliche URLs wie <code>git@host:owner/repository.git</code> und <code>ssh://</code>. Hinterlege den öffentlichen Schlüssel beim Git-Host und prüfe beim ersten Verbinden dessen Fingerprint. GitSy kann einen erzeugten privaten Schlüssel nicht exportieren oder wiederherstellen: Erstelle nach Verlust der App-Daten einen neuen Schlüssel und hinterlege ihn erneut. Mehr in der [Dokumentation](/de/documentation/#authentication).
 
 > Warum kann ich mein GitHub- oder GitLab-Kontopasswort nicht verwenden?
 
-GitHub und GitLab verlangen für Git-Operationen über HTTPS ein persönliches Zugriffstoken. Gib deinen Kontonamen als Benutzernamen und das Token als Passwort ein. Weitere Hinweise findest du in der [Dokumentation zur Authentifizierung](/de/documentation/#authentication).
+Verwende bei manuellem HTTPS ein persönliches Zugriffstoken statt des Kontopassworts. Alternativ kannst du GitHub.com oder GitLab.com über OAuth verbinden, ohne selbst ein Token zu erstellen. Mehr in der [Dokumentation](/de/documentation/#authentication).
 
 > Welche Berechtigungen benötigt mein Zugriffstoken?
 
@@ -61,6 +61,12 @@ GitSy kopiert Änderungen aus dem ausgewählten Android-Ordner in seine interne 
 
 Du kannst ein einzelnes Projekt oder alle Projekte manuell synchronisieren. Beim Öffnen von GitSy kann die App außerdem bereite Projekte gemäß deiner Starteinstellung einreihen. In den Einstellungen kannst du optional die tägliche Hintergrundsynchronisierung aktivieren und eine lokale Uhrzeit wählen (standardmäßig 02:00). Android führt geplante Arbeit nach Möglichkeit aus, daher kann sie später starten; eine Netzwerkverbindung ist erforderlich. Jedes Projekt erhält höchstens einen Versuch pro täglichem Lauf. Fehler, die Änderungen an Authentifizierung, SSH oder Ordnerzugriff erfordern, bleiben zur Behebung in GitSy sichtbar.
 
+Beim Start stehen Nie, Bei veraltetem Stand fragen, Bei veraltetem Stand und Immer zur Wahl. Standardmäßig fragt GitSy bei Projekten, die seit einer Stunde nicht synchronisiert wurden; das Intervall lässt sich auf 15 Minuten, 1, 6 oder 24 Stunden einstellen.
+
+> Kann ich vom Startbildschirm synchronisieren?
+
+Füge das GitSy-Widget hinzu, um alle Projekte zu synchronisieren und Fortschritt und Ergebnis zu sehen. Ein Offline-Auftrag wird nicht automatisch wiederholt: Tippe nach Wiederherstellung der Verbindung erneut.
+
 > Kann ich Dateien offline bearbeiten?
 
 Ja. Du kannst Dateien im ausgewählten Ordner offline bearbeiten. GitSy benötigt eine Netzwerkverbindung, wenn du mit dem entfernten Repository synchronisierst.
@@ -79,7 +85,7 @@ Die Konfliktbehandlung hängt derzeit vom Verhalten von Git/JGit während der Sy
 
 > Was soll ich tun, wenn die Synchronisation unterbrochen wird?
 
-Lasse GitSy während der Synchronisation geöffnet. Wenn Android die App beendet, kann GitSy darauf hinweisen, dass der vorherige Vorgang nicht abgeschlossen wurde. Prüfe den ausgewählten Ordner und das entfernte Repository vor einer erneuten Synchronisation, besonders wenn dieselben Dateien an anderer Stelle geändert wurden.
+Die Synchronisation kann weiterlaufen, wenn der App-Bildschirm geschlossen ist. Wird ein Vorgang unterbrochen, kann GitSy darauf hinweisen. Prüfe den ausgewählten Ordner und das entfernte Repository vor einer erneuten Synchronisation, besonders wenn dieselben Dateien an anderer Stelle geändert wurden.
 
 > Warum fragt GitSy vor einer manuellen Synchronisation nach der Benachrichtigungsberechtigung?
 

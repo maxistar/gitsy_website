@@ -23,13 +23,13 @@ title: About Application
 
 - Install the program
 - Create a new project
-- Enter username and password
+- Connect GitHub.com or GitLab.com with OAuth, or configure a repository URL with a personal access token or SSH key
 - Select an empty folder for synchronization
 - Click continue
 
 ### Synchronization
 
-- Synchronization starts automatically if more than an hour has passed since the last synchronization
+- In Settings, choose startup synchronization: never, ask if stale, if stale, or always. For stale modes choose 15 minutes, 1, 6, or 24 hours. By default GitSy asks before synchronizing projects that have not synced for one hour.
 
 - Synchronization can be forced by clicking "Synchronize" from the context menu
 
