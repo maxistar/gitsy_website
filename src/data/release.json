@@ -1,25 +1,4 @@
 {
-  "versionName": "0.2.9",
-  "versionCode": 15,
-  "tag": "v0.2.9",
-  "releaseUrl": "https://github.com/maxistar/gitsy/releases/tag/v0.2.9",
-  "playStatus": "submitted-alpha",
-  "notesProvenance": "Imported from immutable v0.2.9.",
-  "notes": {
-    "en": [
-      "Improved file synchronization reliability, including safer recovery after interrupted transfers.",
-      "Added recovery review for interrupted file transfers: choose the Git or folder version and save the other copy outside the project.",
-      "Improved handling of SAF storage errors and synchronization failures."
-    ],
-    "ru": [
-      "Повышена надёжность синхронизации файлов, включая восстановление после прерванных операций.",
-      "При прерванном переносе можно выбрать версию из Git или папки и сохранить другую копию за пределами проекта.",
-      "Улучшена обработка ошибок SAF и сбоев синхронизации."
-    ],
-    "de": [
-      "Zuverlässigere Dateisynchronisierung, einschließlich einer sicheren Wiederherstellung nach unterbrochenen Übertragungen.",
-      "Bei unterbrochenen Dateiübertragungen kann die Git- oder Ordnerversion behalten und die andere Kopie außerhalb des Projekts gespeichert werden.",
-      "Verbesserte Behandlung von SAF-Speicherfehlern und Synchronisierungsfehlern."
-    ]
-  }
+  "currentTag": "v0.2.9",
+  "playStatus": "submitted-alpha"
 }

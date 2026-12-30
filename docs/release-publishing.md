@@ -1,11 +1,11 @@
 # Publishing Android release information on the website
 
-After the Android release is published, import its localized notes from the public immutable tag:
+After the Android release is published, update the current release pointer in `src/data/release.json`:
 
 ```bash
-npm run release:import -- v0.2.9 --play-status submitted-alpha
+npm run build
 ```
 
-Use the exact published tag. The importer reads the app version and EN/RU/DE changelogs from that tag, checks that a matching public GitHub Release exists, and updates `src/data/release.json`. Omit `--play-status` when Google Play submission has not been independently verified; the site will show that Play status is unverified.
+Set `currentTag` to the exact published tag. Set `playStatus` to `submitted-alpha` only after independently verifying the Google Play submission; otherwise leave it as `unverified`. The build fetches published release tags and their changelogs from the public Android repository and generates temporary data for Astro. Release-note text is not committed to the website repository. Releases without a changelog for a locale are omitted from that locale's history.
 
-Review the data diff and generated pages locally. Importing does not publish the site. Commit and push the reviewed website changes using the normal `main` publication path when ready. If the import is wrong, correct or revert `src/data/release.json` before pushing; after publication, revert the website commit and push again. Never edit or move a published Android tag.
+Review the pointer diff and generated pages locally. The build does not publish the site. Commit and push the reviewed website changes using the normal `main` publication path when ready. If the selected release is wrong, correct or revert `src/data/release.json` and publish again. Never edit or move a published Android tag.

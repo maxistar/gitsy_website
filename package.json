@@ -4,9 +4,10 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
+    "predev": "node scripts/fetch-release-history.mjs",
     "build": "astro build",
+    "prebuild": "node scripts/fetch-release-history.mjs",
     "preview": "astro preview",
-    "release:import": "node scripts/import-release.mjs",
     "astro": "astro"
   },
   "dependencies": {

@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { releaseHistory } from '../data/release.mjs';
+const releases = releaseHistory.filter(release => release.notes.en?.length);
+---
+
+<Layout title="GitSy Release Notes" description="Release notes for GitSy for Android.">
+  <main class="container">
+    <h1>Release notes</h1>
+    {releases.map(release => (
+      <article class="release">
+        <h2>GitSy {release.versionName}</h2>
+        <p><a href={release.releaseUrl}>GitHub release</a></p>
+        <ul>{release.notes.en.map(note => <li>{note}</li>)}</ul>
+      </article>
+    ))}
+  </main>
+</Layout>
+
+<style>
+  main { padding-top: 3rem; padding-bottom: 3rem; }
+  .release { margin: 2rem 0; }
+  .release h2 { font-size: 1.4rem; margin-bottom: 0.25rem; }
+  ul { padding-left: 1.5rem; margin-bottom: 1rem; }
+  li { margin: 0.4rem 0; }
+</style>
