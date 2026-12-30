@@ -1,6 +1,7 @@
 ---
 layout: ../../../layouts/MarkdownLayout.astro
 title: Закрытое тестирование GitSy
+releaseAssetsLabel: Технические файлы релиза и контрольные суммы
 ---
 
 
@@ -14,7 +15,6 @@ GitSy сейчас распространяется через трек закр
 
 1. Откройте страницу подключения к тестированию: https://play.google.com/apps/testing/me.maxistar.gitsy и подтвердите участие.
 2. Установите приложение GitSy из Google Play: https://play.google.com/store/apps/details?id=me.maxistar.gitsy
-3. Технические файлы релиза и контрольные суммы: https://github.com/maxistar/gitsy/releases/tag/v0.2.7
 
 Спасибо за вашу помощь!
 

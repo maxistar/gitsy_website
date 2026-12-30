@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import release from '../../data/release.mjs';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 ---
@@ -82,7 +83,7 @@ import Footer from '../../components/Footer.astro';
               <div class="version-info">
                 <div class="version-item">
                   <span class="label">Текущая версия:</span>
-	                  <span class="value">0.2.7 (закрытое тестирование)</span>
+	                  <span class="value">{release.versionName} ({release.playStatus === 'submitted-alpha' ? 'отправлена в закрытое тестирование' : 'статус Google Play не проверен'})</span>
                 </div>
                 <div class="version-item">
                   <span class="label">Дата выпуска:</span>
@@ -98,10 +99,7 @@ import Footer from '../../components/Footer.astro';
             <div class="info-card">
               <h3>Что нового</h3>
               <ul class="changelog">
-	                <li>Синхронизация Android-папки через Git</li>
-	                <li>OAuth для GitHub.com и GitLab.com, HTTPS-токены и SSH-ключи</li>
-	                <li>Виджет синхронизации всех проектов с прогрессом и результатом</li>
-	                <li>Foreground-сервис для активной синхронизации</li>
+	                {release.notes.ru.map(note => <li>{note}</li>)}
               </ul>
             </div>
           </div>
@@ -114,7 +112,7 @@ import Footer from '../../components/Footer.astro';
               <div class="step-number">1</div>
               <div class="step-content">
                 <h3>Скачайте приложение</h3>
-	                <p>Сначала подключитесь к закрытому тестированию GitSy в Google Play, затем установите приложение из Google Play. Технические файлы релиза и контрольные суммы доступны в <a href="https://github.com/maxistar/gitsy/releases/tag/v0.2.7">GitHub Releases</a>.</p>
+	                <p>Сначала подключитесь к закрытому тестированию GitSy в Google Play, затем установите приложение из Google Play. Технические файлы релиза и контрольные суммы доступны в <a href={release.releaseUrl}>GitHub Releases</a>.</p>
               </div>
             </div>
             

@@ -1,5 +1,6 @@
 ---
 import Layout from './Layout.astro';
+import release from '../data/release.mjs';
 
 const { frontmatter } = Astro.props;
 ---
@@ -10,6 +11,7 @@ const { frontmatter } = Astro.props;
             <div class="container">
                 <div class="content-wrapper">
         <slot/>
+        {frontmatter.releaseAssetsLabel && <p><a href={release.releaseUrl}>{frontmatter.releaseAssetsLabel}</a></p>}
                 </div>
             </div>
         </section>

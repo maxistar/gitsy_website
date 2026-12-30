@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import release from '../data/release.mjs';
 
 
 ---
@@ -82,7 +83,7 @@ import Layout from '../layouts/Layout.astro';
               <div class="version-info">
                 <div class="version-item">
                   <span class="label">Current Version:</span>
-                  <span class="value">0.2.7 (closed testing)</span>
+                  <span class="value">{release.versionName} ({release.playStatus === 'submitted-alpha' ? 'submitted to closed testing' : 'Google Play status not verified'})</span>
                 </div>
                 <div class="version-item">
                   <span class="label">Release Date:</span>
@@ -98,10 +99,7 @@ import Layout from '../layouts/Layout.astro';
             <div class="info-card">
               <h3>What's New</h3>
               <ul class="changelog">
-                <li>Android folder synchronization through Git</li>
-                <li>GitHub.com and GitLab.com OAuth, HTTPS token and SSH key authentication</li>
-                <li>Home-screen sync-all widget with progress and results</li>
-                <li>Foreground sync service for active operations</li>
+                {release.notes.en.map(note => <li>{note}</li>)}
               </ul>
             </div>
           </div>
@@ -114,7 +112,7 @@ import Layout from '../layouts/Layout.astro';
               <div class="step-number">1</div>
               <div class="step-content">
                 <h3>Download the App</h3>
-                <p>Enroll in the GitSy closed test on Google Play first, then install the app from Google Play. Technical release assets and checksums are available on <a href="https://github.com/maxistar/gitsy/releases/tag/v0.2.7">GitHub Releases</a>.</p>
+                <p>Enroll in the GitSy closed test on Google Play first, then install the app from Google Play. Technical release assets and checksums are available on <a href={release.releaseUrl}>GitHub Releases</a>.</p>
               </div>
             </div>
             

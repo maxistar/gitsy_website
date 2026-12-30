@@ -1,6 +1,7 @@
 ---
 layout: ../../layouts/MarkdownLayout.astro
 title: Closed Testing of GitSy
+releaseAssetsLabel: Technical release assets and checksums
 ---
 
 # Closed Testing
@@ -13,7 +14,6 @@ GitSy is currently distributed through the Google Play `alpha` closed-testing tr
 
 1. Open the testing enrollment page: https://play.google.com/apps/testing/me.maxistar.gitsy and confirm your tester status.
 2. Install the GitSy app from the Play Store: https://play.google.com/store/apps/details?id=me.maxistar.gitsy
-3. For technical release assets and checksums, see: https://github.com/maxistar/gitsy/releases/tag/v0.2.7
 
 Thank you for your help!
 
