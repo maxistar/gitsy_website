@@ -10,10 +10,11 @@ For personal Google Play developer accounts created after November 13, 2023, Goo
 
 ## How to join closed testing
 
-GitSy is currently distributed through the Google Play `alpha` closed-testing track. Join it by following these steps:
+GitSy is currently distributed through the Google Play `alpha` closed-testing track. Join it by following these steps in order:
 
-1. Open the testing enrollment page: https://play.google.com/apps/testing/me.maxistar.gitsy and confirm your tester status.
-2. Install the GitSy app from the Play Store: https://play.google.com/store/apps/details?id=me.maxistar.gitsy
+1. Join the Google Group [maxistar-projects-beta-testers](https://groups.google.com/g/maxistar-projects-beta-testers).
+2. After joining the group, open the testing enrollment page: https://play.google.com/apps/testing/me.maxistar.gitsy and confirm your tester status.
+3. Install the GitSy app from the Play Store: https://play.google.com/store/apps/details?id=me.maxistar.gitsy
 
 Thank you for your help!
 

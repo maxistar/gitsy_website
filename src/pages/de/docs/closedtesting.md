@@ -11,10 +11,11 @@ Für persönliche Google-Play-Entwicklerkonten, die nach dem 13. November 2023 e
 
 ## Wie nimmt man am geschlossenen Test teil?
 
-GitSy wird derzeit über den Google-Play-Track `alpha` für geschlossene Tests verteilt. So nimmst du teil:
+GitSy wird derzeit über den Google-Play-Track `alpha` für geschlossene Tests verteilt. Folge diesen Schritten in dieser Reihenfolge:
 
-1. Öffne die Testanmeldeseite: https://play.google.com/apps/testing/me.maxistar.gitsy und bestätige deine Teilnahme.
-2. Installiere die GitSy-App aus dem Play Store: https://play.google.com/store/apps/details?id=me.maxistar.gitsy
+1. Tritt der Google-Gruppe [maxistar-projects-beta-testers](https://groups.google.com/g/maxistar-projects-beta-testers) bei.
+2. Öffne nach dem Beitritt die Testanmeldeseite: https://play.google.com/apps/testing/me.maxistar.gitsy und bestätige deine Teilnahme.
+3. Installiere die GitSy-App über Google Play: https://play.google.com/store/apps/details?id=me.maxistar.gitsy
 
 Vielen Dank für deine Unterstützung!
 

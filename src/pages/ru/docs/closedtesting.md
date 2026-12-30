@@ -11,10 +11,11 @@ releaseAssetsLabel: Технические файлы релиза и контр
 
 ## Как присоединиться к закрытому тестированию?
 
-GitSy сейчас распространяется через трек закрытого тестирования Google Play `alpha`. Подключитесь к нему:
+GitSy сейчас распространяется через трек закрытого тестирования Google Play `alpha`. Чтобы присоединиться, выполните шаги по порядку:
 
-1. Откройте страницу подключения к тестированию: https://play.google.com/apps/testing/me.maxistar.gitsy и подтвердите участие.
-2. Установите приложение GitSy из Google Play: https://play.google.com/store/apps/details?id=me.maxistar.gitsy
+1. Вступите в группу Google [maxistar-projects-beta-testers](https://groups.google.com/g/maxistar-projects-beta-testers).
+2. После вступления в группу откройте страницу подключения к тестированию: https://play.google.com/apps/testing/me.maxistar.gitsy и подтвердите участие.
+3. Установите приложение GitSy из Google Play: https://play.google.com/store/apps/details?id=me.maxistar.gitsy
 
 Спасибо за вашу помощь!
 
