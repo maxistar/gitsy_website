@@ -1,6 +1,7 @@
 ---
 layout: ../../layouts/MarkdownLayout.astro
 title: Часто задаваемые вопросы
+faq: true
 ---
 
 # Часто задаваемые вопросы

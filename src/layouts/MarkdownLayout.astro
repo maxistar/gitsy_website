@@ -6,7 +6,7 @@ const { frontmatter } = Astro.props;
 <Layout title={frontmatter.title}>
 
     <main>
-        <section class="privacy-content">
+        <section class:list={["privacy-content", { "faq-content": frontmatter.faq }]}>
             <div class="container">
                 <div class="content-wrapper">
         <slot/>
@@ -24,10 +24,17 @@ const { frontmatter } = Astro.props;
         padding-bottom: 30px;
     }
 
-    .privacy-content ol {
+    .privacy-content ol,
+    .privacy-content ul {
         padding-left: 1.75rem;
         margin-left: 0;
         margin-bottom: 1.5rem;
+    }
+
+    .privacy-content li > ol,
+    .privacy-content li > ul {
+        margin-top: 0.25rem;
+        margin-bottom: 0.5rem;
     }
 
     .privacy-content img {
@@ -38,5 +45,9 @@ const { frontmatter } = Astro.props;
     .privacy-content pre {
         max-width: 100%;
         overflow-x: auto;
+    }
+
+    .faq-content blockquote p {
+        font-weight: 600;
     }
 </style>
