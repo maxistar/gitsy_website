@@ -7,10 +7,12 @@ export interface Props {
 }
 
 const { title, description = "Sync your notes across devices using Git repositories" } = Astro.props;
+const pathname = Astro.url.pathname;
+const language = /^\/ru(?:\/|$)/.test(pathname) ? 'ru' : /^\/de(?:\/|$)/.test(pathname) ? 'de' : 'en';
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={language}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -75,6 +77,14 @@ const { title, description = "Sync your notes across devices using Git repositor
   p {
     margin-bottom: 1rem;
     color: #6b7280;
+  }
+
+  main h1, main h2, main h3, main h4, main p, main li, main code, main .btn {
+    overflow-wrap: anywhere;
+  }
+
+  .hero-content > *, .download-content > *, .app-showcase > *, .docs-layout > * {
+    min-width: 0;
   }
 
   a {

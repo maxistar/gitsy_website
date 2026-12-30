@@ -20,7 +20,7 @@ import Layout from '../layouts/Layout.astro';
         <div class="download-content">
           <div class="download-main">
             <div class="app-showcase">
-              <img src="/images/screenshot_light_list.png" alt="GitSy app interface" class="app-image" />
+
               
               <div class="app-info">
                 <h2>GitSy for Android</h2>
@@ -45,6 +45,7 @@ import Layout from '../layouts/Layout.astro';
                   </div>
                 </div>
 
+                <p>Join the closed test before installing GitSy from Google Play.</p>
                 <div class="download-buttons">
                   <a href="https://play.google.com/store/apps/details?id=me.maxistar.gitsy" class="btn btn-primary btn-large download-btn">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
@@ -61,6 +62,7 @@ import Layout from '../layouts/Layout.astro';
                   </a>
                 </div>
               </div>
+              <img src="/images/screenshot_light_list.png" alt="GitSy app interface" class="app-image" />
             </div>
           </div>
 
@@ -130,8 +132,8 @@ import Layout from '../layouts/Layout.astro';
                 <h3>Connect and Sync</h3>
                 <p>Open GitSy, connect the selected folder to your repository, and run synchronization from the app.</p>
               </div>
-         <p>Download GitSy today and test Git-based folder synchronization.</p>
-         <a href="/download" class="btn btn-primary btn-large">Download GitSy</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -175,7 +177,14 @@ import Layout from '../layouts/Layout.astro';
     align-items: center;
   }
 
+  .app-info {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
   .app-image {
+    grid-column: 1;
+    grid-row: 1;
     width: 100%;
     height: auto;
     border-radius: 1rem;
@@ -351,6 +360,12 @@ import Layout from '../layouts/Layout.astro';
     .app-showcase {
       grid-template-columns: 1fr;
       gap: 2rem;
+    }
+
+    .app-info,
+    .app-image {
+      grid-column: auto;
+      grid-row: auto;
     }
 
     .guide-step {

@@ -34,13 +34,14 @@ title: Создание приватного репозитория GitHub и н
 2. Использование токена для HTTPS-доступа:
    - При клонировании или отправке в репозиторий используйте следующий формат:
    ```bash
-   https://YOUR_USERNAME:YOUR_PAT@github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
+   https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
    ```
 
    - Замените:
      - `YOUR_USERNAME` на ваше имя пользователя GitHub
-     - `YOUR_PAT` на ваш токен доступа
      - `YOUR_REPOSITORY` на имя вашего репозитория
+
+   Введите токен в поле учётных данных GitSy, а не в URL или командную строку.
 
 
 ## Важные замечания

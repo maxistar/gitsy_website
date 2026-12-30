@@ -3,6 +3,8 @@ layout: ../../layouts/MarkdownLayout.astro
 title: Часто задаваемые вопросы
 ---
 
+# Часто задаваемые вопросы
+
 ## Начало работы
 
 > Что такое GitSy?

@@ -2,8 +2,11 @@
 import LanguageSwitcher from './LanguageSwitcher.astro';
 
 const currentPath = Astro.url.pathname;
-const isRussian = currentPath.startsWith('/ru');
-const isGerman = currentPath.startsWith('/de');
+const normalizedPath = currentPath.replace(/\/+$/, '') || '/';
+const isRussian = /^\/ru(?:\/|$)/.test(currentPath);
+const isGerman = /^\/de(?:\/|$)/.test(currentPath);
+const homePath = isRussian ? '/ru' : isGerman ? '/de' : '/';
+const menuLabel = isRussian ? 'Меню навигации' : isGerman ? 'Navigationsmenü' : 'Navigation menu';
 
 // Navigation links based on language
 const navLinks = isRussian ? [
@@ -31,21 +34,21 @@ const navLinks = isRussian ? [
   <nav class="nav">
     <div class="container">
       <div class="nav-content">
-        <a href="/" class="logo">
+        <a href={homePath} class="logo">
           <span class="logo-icon">📝</span>
           GitSy
         </a>
         
         <div class="nav-links">
           {navLinks.map(link => (
-            <a href={link.href} class={currentPath === link.path ? 'nav-link active' : 'nav-link'}>
+            <a href={link.href} class={normalizedPath === link.path ? 'nav-link active' : 'nav-link'} aria-current={normalizedPath === link.path ? 'page' : undefined}>
               {link.label}
             </a>
           ))}
           <LanguageSwitcher />
         </div>
 
-        <button class="mobile-menu-btn" id="mobile-menu-btn">
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label={menuLabel} aria-controls="mobile-menu" aria-expanded="false">
           <span></span>
           <span></span>
           <span></span>
@@ -132,6 +135,10 @@ const navLinks = isRussian ? [
   .mobile-menu-btn {
     display: none;
     flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
     background: none;
     border: none;
     cursor: pointer;
@@ -145,6 +152,11 @@ const navLinks = isRussian ? [
     margin: 2px 0;
     transition: 0.3s;
     border-radius: 1px;
+  }
+
+  .mobile-menu-btn:focus-visible {
+    outline: 3px solid #1d4ed8;
+    outline-offset: 2px;
   }
 
   .mobile-menu {
@@ -199,8 +211,24 @@ const navLinks = isRussian ? [
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     
+    const setMenuOpen = (open) => {
+      mobileMenu?.classList.toggle('active', open);
+      mobileMenuBtn?.setAttribute('aria-expanded', String(open));
+    };
+
     mobileMenuBtn?.addEventListener('click', () => {
-      mobileMenu?.classList.toggle('active');
+      setMenuOpen(mobileMenuBtn.getAttribute('aria-expanded') !== 'true');
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && mobileMenuBtn?.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false);
+        mobileMenuBtn.focus();
+      }
+    });
+
+    window.matchMedia('(min-width: 769px)').addEventListener('change', (event) => {
+      if (event.matches) setMenuOpen(false);
     });
   });
 </script>

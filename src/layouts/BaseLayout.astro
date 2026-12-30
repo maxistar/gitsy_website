@@ -3,8 +3,10 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
 const { pageTitle } = Astro.props;
+const pathname = Astro.url.pathname;
+const language = /^\/ru(?:\/|$)/.test(pathname) ? 'ru' : /^\/de(?:\/|$)/.test(pathname) ? 'de' : 'en';
 ---
-<html lang="en">
+<html lang={language}>
 <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
