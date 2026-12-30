@@ -4,7 +4,7 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 ---
 
-<Layout title="GitSy - Синхронизация папки через Git">
+<Layout title="GitSy - Синхронизация файлов через Git">
   
   
   <main>
@@ -13,12 +13,12 @@ import Footer from '../../components/Footer.astro';
       <div class="container">
         <div class="hero-content">
           <div class="hero-text">
-            <h1>Синхронизируйте папку через Git</h1>
+            <h1>Синхронизация файлов через Git</h1>
             <p class="hero-description">
-              GitSy — Android-приложение для синхронизации выбранной локальной папки с Git-репозиторием
-              по HTTPS или SSH. Используйте GitHub, GitLab или совместимый Git-сервер, сохраняя файлы в
-              репозитории под вашим контролем.
-              <a href="/ru/docs/closedtesting/">Присоединиться с закрытому тестированию</a>
+              GitSy — это Android-приложение для двусторонней синхронизации файлов между устройствами.
+              Приложение использует совместимый Git-сервер, например GitHub, GitLab или другой сервер,
+              поддерживающий авторизацию по паролю или ключу.
+              <a href="/ru/docs/closedtesting/">Присоединиться к закрытому тестированию</a>
             </p>
             <div class="hero-buttons">
               <a href="/ru/download" class="btn btn-primary">Скачать GitSy</a>
@@ -26,7 +26,7 @@ import Footer from '../../components/Footer.astro';
             </div>
           </div>
           <div class="hero-image">
-            <img src="/images/screenshot_light_list_crop.png" alt="Создание заметок на мобильном устройстве" />
+            <img src="/images/screenshot_light_list_crop.png" alt="Список проектов GitSy" />
           </div>
         </div>
       </div>
@@ -36,47 +36,18 @@ import Footer from '../../components/Footer.astro';
     <section class="features">
       <div class="container">
         <div class="section-header">
-          <h2>Почему стоит выбрать GitSy?</h2>
-          <p>Синхронизируйте локальные файлы и Git-репозиторий с Android</p>
+          <h2>Что умеет GitSy?</h2>
         </div>
         
-        <div class="features-grid">
-          <div class="feature-card">
-            <div class="feature-icon">🔄</div>
-            <h3>Синхронизация через Git</h3>
-            <p>Используйте HTTPS или SSH Git-репозиторий для синхронизации выбранной папки. Файлы остаются в вашем репозитории.</p>
-          </div>
-          
-          <div class="feature-card">
-            <div class="feature-icon">📱</div>
-            <h3>Синхронизация папки</h3>
-            <p>Выберите локальную папку и подключите GitHub.com или GitLab.com через OAuth либо используйте ручной HTTPS или SSH.</p>
-          </div>
-          
-          <div class="feature-card">
-            <div class="feature-icon">🔒</div>
-            <h3>Защита учетных данных</h3>
-            <p>Git-учетные данные хранятся на устройстве, а содержимое файлов остаётся в выбранной папке и вашем Git-репозитории.</p>
-          </div>
-          
-          <div class="feature-card">
-            <div class="feature-icon">⚡</div>
-            <h3>Ручная синхронизация</h3>
-            <p>Синхронизируйте один или все проекты в приложении либо используйте виджет для синхронизации всех проектов с отображением прогресса и результата.</p>
-          </div>
-          
-          <div class="feature-card">
-            <div class="feature-icon">📝</div>
-            <h3>Обычные файлы</h3>
-            <p>GitSy работает с файлами в выбранной папке, поэтому вы можете использовать любимый редактор заметок отдельно.</p>
-          </div>
-          
-          <div class="feature-card">
-            <div class="feature-icon">🔍</div>
-            <h3>Периодическая проверка</h3>
-            <p>Выберите поведение при запуске или включите ежедневную фоновую синхронизацию. Android может начать её позже выбранного времени.</p>
-          </div>
-        </div>
+        <ul class="features-list">
+          <li><strong>Синхронизация файлов:</strong> GitSy связывает выбранную папку на Android с вашим Git-репозиторием по HTTPS или SSH.</li>
+          <li><strong>Подключение репозитория:</strong> Подключите GitHub.com или GitLab.com через OAuth. Для других серверов используйте HTTPS или SSH.</li>
+          <li><strong>Защита учётных данных:</strong> GitSy хранит учётные данные на устройстве. Файлы остаются в выбранной папке и вашем Git-репозитории.</li>
+          <li><strong>Ручная синхронизация:</strong> Запустите синхронизацию одного или всех проектов в приложении. Виджет синхронизирует все проекты и показывает ход работы и результат.</li>
+          <li><strong>Обычные файлы:</strong> Редактируйте файлы в выбранной папке в приложении для заметок. GitSy синхронизирует изменения.</li>
+          <li><strong>История изменений:</strong> Git хранит версии файлов в репозитории. Просмотрите историю и восстановите предыдущую версию с помощью Git.</li>
+          <li><strong>Синхронизация по расписанию:</strong> Выберите действие при запуске GitSy или включите ежедневную фоновую синхронизацию. Android может запустить её позже выбранного времени.</li>
+        </ul>
       </div>
     </section>
 
@@ -84,15 +55,15 @@ import Footer from '../../components/Footer.astro';
     <section class="how-it-works">
       <div class="container">
         <div class="section-header">
-          <h2>Как это работает</h2>
-          <p>Начните работу с GitSy всего за несколько простых шагов</p>
+          <h2>Как установить GitSy</h2>
+          <p>Чтобы установить GitSy из Google Play, присоединитесь к закрытому тестированию.</p>
         </div>
         
         <div class="steps">
           <div class="step">
             <div class="step-number">1</div>
             <div class="step-content">
-              <h3>Откройте страницу тестирования GitSy</h3>
+              <h3>Откройте страницу тестирования</h3>
               <p>Откройте <a href="https://play.google.com/apps/testing/me.maxistar.gitsy">страницу тестирования GitSy в Google Play</a>.</p>
             </div>
           </div>
@@ -100,8 +71,8 @@ import Footer from '../../components/Footer.astro';
           <div class="step">
             <div class="step-number">2</div>
             <div class="step-content">
-              <h3>Присоединитесь к закрытому тесту alpha</h3>
-              <p>Подтвердите участие в закрытом тестировании GitSy на странице подключения.</p>
+              <h3>Присоединитесь к тестированию</h3>
+              <p>Подтвердите участие в закрытом тесте alpha на странице Google Play.</p>
             </div>
           </div>
           
@@ -109,7 +80,7 @@ import Footer from '../../components/Footer.astro';
             <div class="step-number">3</div>
             <div class="step-content">
               <h3>Установите GitSy</h3>
-              <p>Установите приложение GitSy из <a href="https://play.google.com/store/apps/details?id=me.maxistar.gitsy">Google Play</a></p>
+              <p>Скачайте приложение из <a href="https://play.google.com/store/apps/details?id=me.maxistar.gitsy">Google Play</a>.</p>
             </div>
           </div>
         </div>
@@ -120,8 +91,8 @@ import Footer from '../../components/Footer.astro';
     <section class="cta">
       <div class="container">
         <div class="cta-content">
-          <h2>Готовы начать?</h2>
-         <p>Установите GitSy и протестируйте синхронизацию папки через Git на Android.</p>
+          <h2>Попробуйте GitSy</h2>
+         <p>Установите приложение и синхронизируйте папку на Android с Git-репозиторием.</p>
          <a href="/ru/download" class="btn btn-primary btn-large">Скачать GitSy</a>
         </div>
       </div>
@@ -186,32 +157,15 @@ import Footer from '../../components/Footer.astro';
     color: #6b7280;
   }
 
-  .features-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
+  .features-list {
+    max-width: 52rem;
+    margin: 0 auto;
+    padding-left: 1.5rem;
+    line-height: 1.6;
   }
 
-  .feature-card {
-    padding: 2rem;
-    background: white;
-    border-radius: 1rem;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  .feature-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.1);
-  }
-
-  .feature-icon {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
-  }
-
-  .feature-card h3 {
-    margin-bottom: 0.75rem;
+  .features-list li + li {
+    margin-top: 1rem;
   }
 
   .how-it-works {

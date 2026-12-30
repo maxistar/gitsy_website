@@ -4,14 +4,12 @@ import Layout from '../layouts/Layout.astro';
 
 ---
 
-<Layout title="About GitSy - Git-based Folder Synchronization" description="Learn about GitSy, the Android app that uses Git repositories to sync a selected local folder.">
-
-  
+<Layout title="About the app — GitSy" description="GitSy syncs an Android folder with a Git repository over HTTPS or SSH.">
   <main>
     <section class="page-hero">
       <div class="container">
-        <h1>About GitSy</h1>
-        <p class="lead">The story behind Git-based folder synchronization for Android</p>
+        <h1>About the app</h1>
+        <p class="lead">Sync files on your Android device with Git</p>
       </div>
     </section>
 
@@ -19,85 +17,60 @@ import Layout from '../layouts/Layout.astro';
       <div class="container">
         <div class="content-grid">
           <div class="main-content">
-            <h2>Our Mission</h2>
-            <p>
-              GitSy was created to solve a focused problem: how to synchronize a folder of personal
-              files from an Android device with a Git repository while keeping ownership of the data.
-              Instead of locking content into a proprietary note service, GitSy uses Git as the storage
-              and synchronization layer.
-            </p>
+            <h2>Why another app?</h2>
+            <p>GitSy syncs a folder you choose on Android with your Git repository. Edit files on different devices and exchange changes through the repository. GitSy does not store your files in its own cloud.</p>
+            <p>GitSy is completely free and designed with privacy in mind: your files remain yours. The app receives access only to the folder you choose to sync.</p>
 
-            <h2>Why Git for Notes?</h2>
-            <p>
-              Git is a proven version control system. The same properties that make Git useful for code
-              can also help with personal notes and text files:
-            </p>
-            
+            <h2>What is Git?</h2>
+            <p>Git is a version control system. It keeps a history of file changes in a repository. With Git, you can:</p>
             <ul class="feature-list">
-              <li><strong>Version History:</strong> Synced changes are committed to your repository</li>
-              <li><strong>Distributed:</strong> Your files can be cloned and inspected with standard Git tools</li>
-              <li><strong>Portable:</strong> The repository remains usable outside the app</li>
-              <li><strong>Ownership:</strong> Your data stays in repositories you control</li>
+              <li><strong>Review history:</strong> synced changes are committed to your repository</li>
+              <li><strong>Restore a version:</strong> use Git to recover an earlier version of a file</li>
+              <li><strong>Work outside the app:</strong> clone the repository and open files on other devices</li>
+              <li><strong>Manage access:</strong> choose a Git hosting provider or your own server for the repository</li>
             </ul>
 
-            <h2>The Technology</h2>
-            <p>
-              GitSy is built as a native Android application and uses JGit for Git operations. It works
-              with folders selected through Android's Storage Access Framework, then synchronizes those
-              files with an HTTPS or SSH Git repository.
-            </p>
+            <h2>How GitSy works</h2>
+            <p>Choose a folder in Android's system picker and connect a Git repository. GitSy uses the JGit library to sync over HTTPS or SSH. Connect GitHub.com and GitLab.com with OAuth, or configure HTTPS or SSH manually.</p>
+            <p>GitSy keeps a working copy of the repository in its private app storage and transfers changes between it and your chosen folder using Android's system file access. You grant the app access to the folder; after synchronization, files are also stored in your Git repository.</p>
 
-            <div class="stats-grid">
-              <div class="stat">
-                <div class="stat-number">100%</div>
-                <div class="stat-label">Open Format</div>
-              </div>
-              <div class="stat">
-                <div class="stat-number">0</div>
-                <div class="stat-label">Vendor Lock-in</div>
-              </div>
-              <div class="stat">
-                <div class="stat-number">Git</div>
-                <div class="stat-label">Version History</div>
-              </div>
-            </div>
+            <h2>Where files are stored</h2>
+            <p>Files are stored on your device and, after changes are pushed, in your Git repository. Repository access is managed through your Git hosting provider or your own server.</p>
 
-            <h2>Privacy & Security</h2>
-            <p>
-              GitSy does not provide a hosted storage service for your content. Your files remain on
-              your device and in the Git repository you choose. Access control and repository privacy
-              are managed through your Git hosting provider or self-hosted Git server.
-            </p>
-
-            <h2>Future Vision</h2>
-            <p>GitSy already supports GitHub.com and GitLab.com OAuth alongside manual HTTPS and SSH authentication.</p>
-            <p>
-              The long-term goal is to make GitSy a practical companion for people who keep notes as
-              plain files. Features such as richer note management, search, and
-              advanced conflict handling belong on the roadmap until they are implemented.
-            </p>
+            <h2>Roadmap</h2>
+            <p>Plans include expanded note management, search, and improved conflict handling. Follow the plans on the <a href="/roadmap/">roadmap</a>.</p>
+            <p>GitSy’s source code is publicly available on <a href="https://github.com/maxistar/gitsy">GitHub</a>.</p>
+            <p>GitSy is in closed testing. Help improve the app: <a href="/docs/closedtesting/">join the test</a> and report a bug or suggest an improvement on <a href="https://github.com/maxistar/gitsy/issues">GitHub Issues</a>.</p>
+            <ul>
+              <li><a href="/download/">Download GitSy</a></li>
+              <li><a href="/faq/">Frequently asked questions</a></li>
+              <li><a href="/documentation/">Documentation</a></li>
+            </ul>
           </div>
 
           <div class="sidebar">
             <div class="info-card">
-              <h3>Quick Facts</h3>
+              <h3>Features</h3>
               <ul class="facts-list">
                 <li>📱 Native Android app</li>
-                <li>🔓 Uses Git repositories you control</li>
+                <li>🔓 Git repositories under your control</li>
                 <li>🌐 HTTPS and SSH Git repository support</li>
-                <li>📁 Android folder access through SAF</li>
-                <li>🔄 Manual repository sync</li>
+                <li>📁 Choose a folder through Android</li>
+                <li>🔄 Manual repository synchronization</li>
+                <li>🔑 GitHub.com and GitLab.com OAuth</li>
+                <li>🕒 Daily scheduled synchronization</li>
+                <li>📲 Widget to sync all projects</li>
+                <li>🗝️ Generate an SSH key in GitSy settings</li>
                 <li>🔐 Protected credential storage</li>
               </ul>
             </div>
 
             <div class="info-card">
-              <h3>Supported Platforms</h3>
+              <h3>Compatibility</h3>
               <ul class="platforms-list">
                 <li>✅ GitHub</li>
                 <li>✅ GitLab</li>
-                <li>✅ Self-hosted Git</li>
-                <li>⚙️ Compatible self-hosted HTTPS and SSH Git servers may work</li>
+                <li>⚙️ Compatible self-hosted Git servers with HTTPS or SSH authentication</li>
               </ul>
             </div>
           </div>
@@ -105,8 +78,6 @@ import Layout from '../layouts/Layout.astro';
       </div>
     </section>
   </main>
-
-  
 </Layout>
 
 <style>
@@ -145,41 +116,18 @@ import Layout from '../layouts/Layout.astro';
     margin-top: 0;
   }
 
+  .main-content ul,
+  .main-content ol {
+    padding-inline-start: 1.5rem;
+  }
+
   .feature-list {
     margin: 1.5rem 0;
-    padding-left: 1.5rem;
   }
 
   .feature-list li {
     margin-bottom: 0.75rem;
     color: #374151;
-  }
-
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-    margin: 2rem 0;
-    padding: 2rem;
-    background: #f8fafc;
-    border-radius: 1rem;
-  }
-
-  .stat {
-    text-align: center;
-  }
-
-  .stat-number {
-    font-size: 2.5rem;
-    font-weight: 700;
-    color: #2563eb;
-    display: block;
-  }
-
-  .stat-label {
-    font-size: 0.875rem;
-    color: #6b7280;
-    margin-top: 0.5rem;
   }
 
   .sidebar {
@@ -224,13 +172,5 @@ import Layout from '../layouts/Layout.astro';
       gap: 2rem;
     }
 
-    .stats-grid {
-      grid-template-columns: 1fr;
-      gap: 1rem;
-    }
-
-    .stat-number {
-      font-size: 2rem;
-    }
   }
 </style>

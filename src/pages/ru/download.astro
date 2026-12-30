@@ -117,11 +117,11 @@ import Footer from '../../components/Footer.astro';
             </div>
             
             <div class="guide-step">
+              <div class="step-number">2</div>
               <div class="step-content">
                 <h3>Настройте репозиторий</h3>
                 <p>Создайте новый репозиторий на GitHub, GitLab или вашем предпочитаемом Git-хостинге для хранения заметок.</p>
               </div>
-              <div class="step-number">2</div>
             </div>
             
             <div class="guide-step">
@@ -321,10 +321,6 @@ import Footer from '../../components/Footer.astro';
     gap: 2rem;
   }
 
-  .guide-step:nth-child(even) {
-    flex-direction: row-reverse;
-  }
-
   .step-number {
     width: 3rem;
     height: 3rem;
@@ -357,9 +353,9 @@ import Footer from '../../components/Footer.astro';
       gap: 2rem;
     }
 
-    .guide-step,
-    .guide-step:nth-child(even) {
+    .guide-step {
       flex-direction: column;
+      align-items: center;
       text-align: center;
     }
   }

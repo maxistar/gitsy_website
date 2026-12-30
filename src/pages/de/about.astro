@@ -4,14 +4,12 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 ---
 
-<Layout title="Über GitSy - Git-basierte Ordnersynchronisation" description="Erfahre mehr über GitSy, die Android-App zur Synchronisation eines ausgewählten lokalen Ordners mit einem Git-Repository.">
-  
-  
+<Layout title="Über die App — GitSy" description="GitSy synchronisiert einen Android-Ordner über HTTPS oder SSH mit einem Git-Repository.">
   <main>
     <section class="page-hero">
       <div class="container">
-        <h1>Über GitSy</h1>
-        <p class="lead">Die Geschichte hinter Git-basierter Ordnersynchronisation für Android</p>
+        <h1>Über die App</h1>
+        <p class="lead">Dateien auf deinem Android-Gerät mit Git synchronisieren</p>
       </div>
     </section>
 
@@ -19,85 +17,60 @@ import Footer from '../../components/Footer.astro';
       <div class="container">
         <div class="content-grid">
           <div class="main-content">
-            <h2>Unsere Mission</h2>
-            <p>
-	              GitSy wurde für eine fokussierte Aufgabe entwickelt: einen Ordner persönlicher Dateien
-	              von einem Android-Gerät mit einem Git-Repository zu synchronisieren und dabei die Kontrolle
-	              über die Daten zu behalten. Statt eines proprietären Cloud-Dienstes nutzt GitSy Git als
-	              Speicher- und Synchronisationsschicht.
-            </p>
+            <h2>Warum noch eine App?</h2>
+            <p>GitSy synchronisiert einen ausgewählten Ordner auf Android mit deinem Git-Repository. Bearbeite Dateien auf verschiedenen Geräten und tausche Änderungen über das Repository aus. GitSy speichert deine Dateien nicht in einer eigenen Cloud.</p>
+            <p>GitSy ist vollständig kostenlos und auf Datenschutz ausgelegt: Deine Dateien bleiben deine Dateien. Die App erhält nur Zugriff auf den Ordner, den du für die Synchronisation ausgewählt hast.</p>
 
-            <h2>Warum Git für Notizen?</h2>
-            <p>
-	              Git ist ein bewährtes Versionskontrollsystem. Die Eigenschaften, die für Code nützlich
-	              sind, helfen auch bei persönlichen Notizen und Textdateien:
-            </p>
-            
+            <h2>Was ist Git?</h2>
+            <p>Git ist ein Versionskontrollsystem. Es speichert den Verlauf von Dateiänderungen in einem Repository. Mit Git kannst du:</p>
             <ul class="feature-list">
-	              <li><strong>Versionsverlauf:</strong> Synchronisierte Änderungen werden in dein Repository übernommen</li>
-	              <li><strong>Verteilt:</strong> Deine Dateien können mit Standard-Git-Werkzeugen geklont und geprüft werden</li>
-	              <li><strong>Portabel:</strong> Das Repository bleibt auch außerhalb der App nutzbar</li>
-              <li><strong>Eigentum:</strong> Deine Daten bleiben in Repositories, die du kontrollierst</li>
+              <li><strong>Verlauf ansehen:</strong> synchronisierte Änderungen werden im Repository gespeichert</li>
+              <li><strong>Version wiederherstellen:</strong> mit Git eine frühere Version einer Datei zurückholen</li>
+              <li><strong>Außerhalb der App arbeiten:</strong> das Repository klonen und Dateien auf anderen Geräten öffnen</li>
+              <li><strong>Zugriff verwalten:</strong> einen Git-Hosting-Anbieter oder eigenen Server für das Repository wählen</li>
             </ul>
 
-            <h2>Die Technologie</h2>
-            <p>
-	              GitSy ist eine native Android-Anwendung und nutzt JGit für Git-Operationen. Die App
-	              arbeitet mit Ordnern, die über Androids Storage Access Framework ausgewählt werden,
-	              und synchronisiert diese Dateien mit einem HTTPS- oder SSH-Git-Repository.
-            </p>
+            <h2>So funktioniert GitSy</h2>
+            <p>Wähle einen Ordner über den Android-Systemdialog und verbinde ein Git-Repository. GitSy nutzt die Bibliothek JGit für die Synchronisation über HTTPS oder SSH. GitHub.com und GitLab.com lassen sich per OAuth verbinden; HTTPS und SSH kannst du auch manuell einrichten.</p>
+            <p>GitSy speichert eine Arbeitskopie des Repositorys im privaten App-Speicher und überträgt Änderungen über Androids Dateizugriff zwischen dieser Kopie und deinem ausgewählten Ordner. Du gewährst der App Zugriff auf den Ordner; nach der Synchronisation liegen die Dateien auch in deinem Git-Repository.</p>
 
-            <div class="stats-grid">
-              <div class="stat">
-                <div class="stat-number">100%</div>
-                <div class="stat-label">Offenes Format</div>
-              </div>
-              <div class="stat">
-                <div class="stat-number">0</div>
-                <div class="stat-label">Vendor Lock-in</div>
-              </div>
-              <div class="stat">
-	                <div class="stat-number">Git</div>
-	                <div class="stat-label">Versionsverlauf</div>
-              </div>
-            </div>
+            <h2>Wo die Dateien gespeichert werden</h2>
+            <p>Die Dateien liegen auf deinem Gerät und nach dem Hochladen der Änderungen in deinem Git-Repository. Den Zugriff auf das Repository verwaltest du bei deinem Git-Hosting-Anbieter oder auf deinem eigenen Server.</p>
 
-            <h2>Datenschutz & Sicherheit</h2>
-            <p>
-	              GitSy betreibt keinen eigenen Hosting-Dienst für deine Inhalte. Deine Dateien bleiben
-	              auf deinem Gerät und im gewählten Git-Repository. Zugriff und Repository-Privatsphäre
-	              verwaltest du über deinen Git-Hosting-Anbieter oder eigenen Git-Server.
-            </p>
-
-            <h2>Zukunftsvision</h2>
-            <p>GitSy unterstützt bereits OAuth für GitHub.com und GitLab.com sowie manuelles HTTPS und SSH.</p>
-            <p>
-	              Langfristig soll GitSy ein praktischer Begleiter für Menschen werden, die Notizen als
-	              normale Dateien speichern. Erweiterte Notizverwaltung, Suche und bessere
-	              Konfliktbearbeitung bleiben auf der Roadmap, bis sie implementiert sind.
-            </p>
+            <h2>Roadmap</h2>
+            <p>Geplant sind eine erweiterte Notizverwaltung, eine Suche und eine bessere Konfliktbearbeitung. Die Pläne stehen auf der <a href="/de/roadmap/">Roadmap</a>.</p>
+            <p>Der Quellcode von GitSy ist auf <a href="https://github.com/maxistar/gitsy">GitHub</a> öffentlich einsehbar.</p>
+            <p>GitSy befindet sich im geschlossenen Test. Hilf mit, die App zu verbessern: <a href="/de/docs/closedtesting/">Nimm am Test teil</a> und melde Fehler oder schlage Verbesserungen auf <a href="https://github.com/maxistar/gitsy/issues">GitHub Issues</a> vor.</p>
+            <ul>
+              <li><a href="/de/download/">GitSy herunterladen</a></li>
+              <li><a href="/de/faq/">Häufig gestellte Fragen</a></li>
+              <li><a href="/de/documentation/">Dokumentation</a></li>
+            </ul>
           </div>
 
           <div class="sidebar">
             <div class="info-card">
-              <h3>Schnelle Fakten</h3>
+              <h3>Funktionen</h3>
               <ul class="facts-list">
                 <li>📱 Native Android-App</li>
-	                <li>🔓 Git-Repositories unter deiner Kontrolle</li>
-	                <li>🌐 HTTPS- und SSH-Git-Repository-Unterstützung</li>
-	                <li>📁 Android-Ordnerzugriff über SAF</li>
-	                <li>🔄 Manuelle Repository-Synchronisation</li>
-	                <li>🔐 Geschützte Speicherung von Zugangsdaten</li>
+                <li>🔓 Git-Repositories unter deiner Kontrolle</li>
+                <li>🌐 Unterstützung für Git-Repositories über HTTPS und SSH</li>
+                <li>📁 Ordner über Android auswählen</li>
+                <li>🔄 Manuelle Repository-Synchronisation</li>
+                <li>🔑 GitHub.com und GitLab.com per OAuth verbinden</li>
+                <li>🕒 Tägliche Synchronisation nach Zeitplan</li>
+                <li>📲 Widget zur Synchronisation aller Projekte</li>
+                <li>🗝️ SSH-Schlüssel in GitSy-Einstellungen erstellen</li>
+                <li>🔐 Geschützte Speicherung von Zugangsdaten</li>
               </ul>
             </div>
 
             <div class="info-card">
-              <h3>Unterstützte Plattformen</h3>
+              <h3>Kompatibilität</h3>
               <ul class="platforms-list">
                 <li>✅ GitHub</li>
                 <li>✅ GitLab</li>
-	                <li>✅ Selbst gehostetes Git</li>
-	                <li>⚙️ Kompatible selbst gehostete HTTPS- und SSH-Git-Server können funktionieren</li>
+                <li>⚙️ Kompatible selbst gehostete Git-Server mit HTTPS- oder SSH-Authentifizierung</li>
               </ul>
             </div>
           </div>
@@ -105,8 +78,6 @@ import Footer from '../../components/Footer.astro';
       </div>
     </section>
   </main>
-
-  
 </Layout>
 
 <style>
@@ -145,41 +116,18 @@ import Footer from '../../components/Footer.astro';
     margin-top: 0;
   }
 
+  .main-content ul,
+  .main-content ol {
+    padding-inline-start: 1.5rem;
+  }
+
   .feature-list {
     margin: 1.5rem 0;
-    padding-left: 1.5rem;
   }
 
   .feature-list li {
     margin-bottom: 0.75rem;
     color: #374151;
-  }
-
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-    margin: 2rem 0;
-    padding: 2rem;
-    background: #f8fafc;
-    border-radius: 1rem;
-  }
-
-  .stat {
-    text-align: center;
-  }
-
-  .stat-number {
-    font-size: 2.5rem;
-    font-weight: 700;
-    color: #2563eb;
-    display: block;
-  }
-
-  .stat-label {
-    font-size: 0.875rem;
-    color: #6b7280;
-    margin-top: 0.5rem;
   }
 
   .sidebar {
@@ -224,13 +172,5 @@ import Footer from '../../components/Footer.astro';
       gap: 2rem;
     }
 
-    .stats-grid {
-      grid-template-columns: 1fr;
-      gap: 1rem;
-    }
-
-    .stat-number {
-      font-size: 2rem;
-    }
   }
 </style>

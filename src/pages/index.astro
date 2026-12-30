@@ -4,7 +4,7 @@ import Layout from '../layouts/Layout.astro';
 
 ---
 
-<Layout title="GitSy - Sync a Notes Folder with Git">
+<Layout title="GitSy - File Synchronization with Git">
   
   
   <main>
@@ -13,11 +13,11 @@ import Layout from '../layouts/Layout.astro';
       <div class="container">
         <div class="hero-content">
           <div class="hero-text">
-            <h1>Sync a Notes Folder with Git</h1>
+            <h1>File Synchronization with Git</h1>
             <p class="hero-description">
-              GitSy is an Android app for synchronizing a selected local folder with a Git repository
-              over HTTPS or SSH. Use it with GitHub, GitLab, or another compatible Git server while keeping
-              your files in a repository you control.
+              GitSy is an Android app for two-way file synchronization between devices.
+              It uses a compatible Git server, such as GitHub, GitLab, or another server
+              that supports password or key authentication.
               <a href="/docs/closedtesting/">Join Closed Testing</a>
             </p>
             <div class="hero-buttons">
@@ -26,7 +26,7 @@ import Layout from '../layouts/Layout.astro';
             </div>
           </div>
           <div class="hero-image">
-            <img src="/images/screenshot_light_list_crop.png" alt="Note taking on mobile device" />
+            <img src="/images/screenshot_light_list_crop.png" alt="GitSy project list" />
           </div>
         </div>
       </div>
@@ -36,47 +36,18 @@ import Layout from '../layouts/Layout.astro';
     <section class="features">
       <div class="container">
         <div class="section-header">
-          <h2>Why Choose GitSy?</h2>
-          <p>Keep your local files and a Git repository in sync from Android</p>
+          <h2>What Can GitSy Do?</h2>
         </div>
         
-        <div class="features-grid">
-          <div class="feature-card">
-            <div class="feature-icon">🔄</div>
-            <h3>Git-based Sync</h3>
-            <p>Use an HTTPS or SSH Git repository to sync the folder you select in GitSy. Your files stay in your own repository.</p>
-          </div>
-          
-          <div class="feature-card">
-            <div class="feature-icon">📱</div>
-            <h3>Android Folder Sync</h3>
-            <p>Select a local folder and connect GitHub.com or GitLab.com with OAuth, or use manual HTTPS or SSH.</p>
-          </div>
-          
-          <div class="feature-card">
-            <div class="feature-icon">🔒</div>
-            <h3>Credentials Protected</h3>
-            <p>Git credentials are stored on your device, while your file contents remain in your chosen folder and Git repository.</p>
-          </div>
-          
-          <div class="feature-card">
-            <div class="feature-icon">⚡</div>
-            <h3>Manual Sync</h3>
-            <p>Sync one or all projects from the app, or use the home-screen widget to sync all and see progress and results.</p>
-          </div>
-          
-          <div class="feature-card">
-            <div class="feature-icon">📝</div>
-            <h3>Plain Files</h3>
-            <p>GitSy works with files in the selected folder, so you can use your preferred note editor alongside it.</p>
-          </div>
-          
-          <div class="feature-card">
-            <div class="feature-icon">🔍</div>
-            <h3>Periodic Check</h3>
-            <p>Choose what happens at startup or enable optional daily background sync. Android may start scheduled work later.</p>
-          </div>
-        </div>
+        <ul class="features-list">
+          <li><strong>File synchronization:</strong> GitSy connects a folder you choose on Android to your Git repository over HTTPS or SSH.</li>
+          <li><strong>Repository connection:</strong> Connect GitHub.com or GitLab.com with OAuth. For other servers, use HTTPS or SSH.</li>
+          <li><strong>Credential protection:</strong> GitSy stores your credentials on your device. Your files stay in the selected folder and your Git repository.</li>
+          <li><strong>Manual sync:</strong> Sync one or all projects in the app. The widget syncs all projects and shows progress and results.</li>
+          <li><strong>Plain files:</strong> Edit files in the selected folder with a note-taking app. GitSy syncs your changes.</li>
+          <li><strong>Version history:</strong> Git keeps versions of your files in your repository. Use Git to review the history and restore an earlier version.</li>
+          <li><strong>Scheduled sync:</strong> Choose what GitSy does at startup or enable daily background sync. Android may start it later than scheduled.</li>
+        </ul>
       </div>
     </section>
 
@@ -84,15 +55,15 @@ import Layout from '../layouts/Layout.astro';
     <section class="how-it-works">
       <div class="container">
         <div class="section-header">
-          <h2>How to join closed testing</h2>
-          <p>Get started with testing GitSy in just a few simple steps</p>
+          <h2>How to install GitSy</h2>
+          <p>Join the closed test to install GitSy from Google Play.</p>
         </div>
         
         <div class="steps">
           <div class="step">
             <div class="step-number">1</div>
             <div class="step-content">
-              <h3>Open the GitSy testing page</h3>
+              <h3>Open the testing page</h3>
               <p>Open the <a href="https://play.google.com/apps/testing/me.maxistar.gitsy">GitSy Google Play testing page</a>.</p>
             </div>
           </div>
@@ -100,16 +71,16 @@ import Layout from '../layouts/Layout.astro';
           <div class="step">
             <div class="step-number">2</div>
             <div class="step-content">
-              <h3>Join the alpha closed test</h3>
-              <p>Confirm your participation in the GitSy closed test on the enrollment page.</p>
+              <h3>Join the test</h3>
+              <p>Confirm your participation in the closed alpha test on Google Play.</p>
             </div>
           </div>
           
           <div class="step">
             <div class="step-number">3</div>
             <div class="step-content">
-              <h3>Download the application</h3>
-              <p>Install the GitSy app from the <a href="https://play.google.com/store/apps/details?id=me.maxistar.gitsy">Play Store</a></p>
+              <h3>Install GitSy</h3>
+              <p>Download the app from <a href="https://play.google.com/store/apps/details?id=me.maxistar.gitsy">Google Play</a>.</p>
             </div>
           </div>
         </div>
@@ -120,8 +91,8 @@ import Layout from '../layouts/Layout.astro';
     <section class="cta">
       <div class="container">
         <div class="cta-content">
-          <h2>Ready to Get Started?</h2>
-          <p>Install GitSy and test Git-based folder synchronization on Android.</p>
+          <h2>Try GitSy</h2>
+          <p>Install the app and sync an Android folder with a Git repository.</p>
           <a href="/download" class="btn btn-primary btn-large">Download GitSy</a>
         </div>
       </div>
@@ -186,32 +157,15 @@ import Layout from '../layouts/Layout.astro';
     color: #6b7280;
   }
 
-  .features-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
+  .features-list {
+    max-width: 52rem;
+    margin: 0 auto;
+    padding-left: 1.5rem;
+    line-height: 1.6;
   }
 
-  .feature-card {
-    padding: 2rem;
-    background: white;
-    border-radius: 1rem;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  .feature-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.1);
-  }
-
-  .feature-icon {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
-  }
-
-  .feature-card h3 {
-    margin-bottom: 0.75rem;
+  .features-list li + li {
+    margin-top: 1rem;
   }
 
   .how-it-works {

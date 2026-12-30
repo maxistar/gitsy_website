@@ -117,11 +117,11 @@ import Layout from '../layouts/Layout.astro';
             </div>
             
             <div class="guide-step">
+              <div class="step-number">2</div>
               <div class="step-content">
                 <h3>Setup Your Repository</h3>
                 <p>Create a new repository on GitHub, GitLab, or your preferred Git hosting service for storing your notes.</p>
               </div>
-              <div class="step-number">2</div>
             </div>
             
             <div class="guide-step">
@@ -321,10 +321,6 @@ import Layout from '../layouts/Layout.astro';
     gap: 2rem;
   }
 
-  .guide-step:nth-child(even) {
-    flex-direction: row-reverse;
-  }
-
   .step-number {
     width: 3rem;
     height: 3rem;
@@ -357,9 +353,9 @@ import Layout from '../layouts/Layout.astro';
       gap: 2rem;
     }
 
-    .guide-step,
-    .guide-step:nth-child(even) {
+    .guide-step {
       flex-direction: column;
+      align-items: center;
       text-align: center;
     }
   }
