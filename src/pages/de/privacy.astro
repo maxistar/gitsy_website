@@ -5,14 +5,14 @@ import Footer from '../../components/Footer.astro';
 ---
 
 <Layout title="Datenschutzerklärung - GitSy" description="Datenschutzerklärung für GitSy, die Git-basierte Ordnersynchronisations-App.">
-  
-  
+
+
   <main>
     <section class="page-hero">
       <div class="container">
         <h1>Datenschutzerklärung</h1>
         <p class="lead">Wie wir Ihre Daten und Privatsphäre schützen</p>
-        <p class="last-updated">Zuletzt aktualisiert: 4. Juni 2026</p>
+        <p class="last-updated">Zuletzt aktualisiert: 31. Dezember 2026</p>
       </div>
     </section>
 
@@ -20,197 +20,124 @@ import Footer from '../../components/Footer.astro';
       <div class="container">
         <div class="content-wrapper">
           <div class="privacy-section">
-            <h2>1. Einführung</h2>
-            <p>
-              GitSy („wir", „unser" oder „uns") verpflichtet sich, Ihre Privatsphäre zu schützen. Diese 
-              Datenschutzerklärung erklärt, wie wir Ihre Informationen sammeln, verwenden, offenlegen und 
-              schützen, wenn Sie unsere mobile Anwendung und verwandte Dienste nutzen.
-            </p>
-            <p>
-	              GitSy wurde mit Fokus auf Datenschutz entwickelt. Synchronisierte Dateien werden auf
-	              Ihrem Gerät und im von Ihnen gewählten Git-Repository gespeichert.
-            </p>
+            <h2>1. Über diese Datenschutzerklärung</h2>
+            <p>Diese Datenschutzerklärung beschreibt, wie die GitSy-Android-App und die Website mit Informationen umgehen. GitSy wird von Maksim Starikov als Privatperson mit Sitz in Berlin, Deutschland, betrieben.</p>
+            <p>Die App bietet kein separates GitSy-Benutzerkonto und kein eigenes Profil. Sie greift auf Dateien in dem von Ihnen ausgewählten Ordner zu und synchronisiert sie mit dem von Ihnen konfigurierten Git-Repository.</p>
           </div>
 
           <div class="privacy-section">
-            <h2>2. Informationen, die wir sammeln</h2>
-            
-            <h3>2.1 Von Ihnen bereitgestellte Informationen</h3>
+            <h2>2. Von GitSy verarbeitete Informationen</h2>
+            <h3>2.1 App- und Repository-Informationen</h3>
             <ul>
-              <li><strong>HTTPS-Repository-Anmeldedaten:</strong> Repository-URLs, Benutzernamen und Zugangs-Token, die Sie zur Verbindung mit HTTPS-Git-Repositories bereitstellen</li>
-              <li><strong>SSH-Authentifizierungsdaten:</strong> Der anwendungsweite private Schlüssel und, falls Sie ihn speichern möchten, seine Passphrase für SSH-Projekte sowie vertrauenswürdige SSH-Host-Identitäten</li>
-	              <li><strong>Ordnerinhalt:</strong> Die Dateien im zur Synchronisation ausgewählten Ordner, lokal und in Ihrem Git-Repository gespeichert</li>
-              <li><strong>App-Einstellungen:</strong> Ihre Präferenzen und Konfigurationseinstellungen in der App</li>
-              <li><strong>OAuth-Konten:</strong> GitHub.com- oder GitLab.com-Kontoidentifikatoren und Zugangsdaten des Anbieters, um zugängliche Repositories aufzulisten und das ausgewählte Repository zu synchronisieren</li>
+              <li><strong>Repository-Verbindungsdaten:</strong> Repository-Adressen, Benutzernamen sowie HTTPS-Zugangsdaten oder OAuth-Autorisierungsinformationen, die Sie für eine Verbindung angeben.</li>
+              <li><strong>SSH-Informationen:</strong> ein app-weiter privater Schlüssel und, falls Sie ihn speichern möchten, dessen Passphrase sowie vertrauenswürdige SSH-Host-Identitäten.</li>
+              <li><strong>Dateien und Synchronisationsstatus:</strong> Dateien im ausgewählten Ordner, die app-interne lokale Git-Arbeitskopie, der Repository-Status und der Zeitpunkt der Synchronisation.</li>
+              <li><strong>App-Einstellungen:</strong> Einstellungen und Konfigurationen, die auf Ihrem Gerät gespeichert sind.</li>
             </ul>
 
-            <h3>2.2 Automatisch gesammelte Informationen</h3>
-            <ul>
-	              <li><strong>App-Version:</strong> Die installierte App-Version kann in der App-Oberfläche angezeigt werden</li>
-	              <li><strong>Lokale Statusdaten:</strong> Repository-Status, letzte Synchronisationszeit und Synchronisationszustand werden auf Ihrem Gerät gespeichert</li>
-            </ul>
+            <h3>2.2 Diagnosedaten von Google Play</h3>
+            <p>GitSy enthält keinen separaten In-App-Analyse- oder Crash-Reporting-Dienst. Google Play kann Absturz- und ANR-Diagnosedaten von einem Teil der Android-Geräte erfassen, deren Nutzer der automatischen Übermittlung von Nutzungs- und Diagnosedaten zugestimmt haben. Google stellt Android-Vitals-Messwerte und -Berichte dem App-Entwickler bereit. Weitere Informationen: <a href="https://support.google.com/googleplay/android-developer/answer/9844486">Google-Play-Dokumentation zu Android Vitals</a> und die <a href="https://play.google.com/about/developer-distribution-agreement.html">Google Play Developer Distribution Agreement</a>.</p>
 
             <h3>Website-Analyse</h3>
-            <p>
-              Diese Website bindet einen für Google Analytics konfigurierten Google-Tag ein. Beim Besuch versucht dein Browser, das Skript von Google zu laden. Die Website-Analyse ist von der GitSy-Android-App und ihrer Dateisynchronisation getrennt.
-              Mehr dazu steht in der <a href="https://policies.google.com/privacy">Datenschutzerklärung von Google</a>.
-            </p>
+            <p>Diese Website lädt den standardmäßigen Google-Tag, der für Google Analytics konfiguriert ist. Damit können Seitenaufrufe und zugehörige Informationen wie Seiten-URL, Verweisquelle sowie technische Browser- oder Gerätedaten erfasst werden. Google Analytics kann First-Party-Cookies oder Kennungen gemäß der <a href="https://policies.google.com/privacy">Datenschutzerklärung von Google</a> verwenden. Der Website-Code fügt keine eigenen Analytics-Ereignisse hinzu. Weitere Messfunktionen und die Speicherdauer hängen von den Einstellungen der Google-Analytics-Property ab.</p>
 
-            <h3>2.3 Informationen, die wir NICHT sammeln</h3>
+            <h3>2.3 Kein GitSy-Konto und kein gehosteter Notizdienst</h3>
+            <p>GitSy betreibt kein separates Benutzerkonto- oder Profilsystem und keinen gehosteten Notiz-Backenddienst. Die App liest und synchronisiert Repository-Dateien auf Ihrem Gerät und sendet Repository-Daten an den von Ihnen konfigurierten Git-Host. Der Projektbetreiber erhält Repository-Inhalte nicht über einen von GitSy gehosteten Notizdienst.</p>
+          </div>
+
+          <div class="privacy-section">
+            <h2>3. Verwendung der Informationen</h2>
             <ul>
-	              <li>Wir speichern den Inhalt des synchronisierten Ordners nicht auf unseren Servern</li>
-              <li>Wir greifen nicht auf den Inhalt Ihrer Git-Repositories zu und lesen ihn nicht</li>
-              <li>Wir sammeln keine persönlichen Identifikationsinformationen über das für die App-Funktionalität Notwendige hinaus</li>
+              <li>App-Daten werden verwendet, um eine Verbindung zum konfigurierten Repository herzustellen, nach Ihrer GitHub- oder GitLab-Autorisierung verfügbare Repositories aufzulisten und Dateien zu synchronisieren.</li>
+              <li>Informationen in einer Support-E-Mail werden verwendet, um die Anfrage zu prüfen und zu beantworten.</li>
+              <li>Google Analytics misst die Nutzung dieser Website. Google Play stellt dem App-Entwickler Android-Vitals-Diagnosedaten wie oben beschrieben bereit.</li>
             </ul>
           </div>
 
           <div class="privacy-section">
-            <h2>3. Wie wir Ihre Informationen verwenden</h2>
-            <p>Wir verwenden die gesammelten Informationen für folgende Zwecke:</p>
+            <h2>4. Speicherung und Sicherheit</h2>
+            <h3>4.1 Dateien und Entfernen eines Projekts</h3>
+            <p>Während der normalen Nutzung befinden sich synchronisierte Dateien im ausgewählten Ordner, in der app-internen lokalen Arbeitskopie von GitSy und im konfigurierten Git-Repository. Der Ordnerzugriff wird über die Android-Systemauswahl erteilt.</p>
+            <p>Wenn Sie ein Projekt aus GitSy entfernen, werden seine Konfiguration aus der Projektliste entfernt und die weitere Synchronisation beendet. Die app-interne Arbeitskopie, der ausgewählte Ordner und das entfernte Repository werden dadurch nicht gelöscht. Ein gemeinsam genutztes OAuth-Konto wird dadurch ebenfalls nicht getrennt.</p>
+
+            <h3>4.2 Android-Sicherungen</h3>
+            <p>Android-Cloud-Sicherungen und Geräteübertragungen schließen das interne Dateiverzeichnis der GitSy-App aus. Dazu gehören lokale Git-Arbeitskopien, die Projektliste und dateibasierte Projektregister. Lokale Git-Verläufe und Änderungen, die nicht im entfernten Repository vorhanden sind, können möglicherweise nicht wiederhergestellt werden. Nach einer Neuinstallation oder Übertragung fügen Sie Projekte erneut hinzu und klonen sie in einen neu ausgewählten, leeren Ordner. Diese Einstellung bestimmt nicht, wie der Anbieter Ihres ausgewählten Ordners diesen sichert.</p>
+
+            <h3>4.3 Sicherheitsmaßnahmen</h3>
             <ul>
-	              <li><strong>App-Funktionalität:</strong> Zur Bereitstellung von Git-Synchronisation und Repository-Verwaltung</li>
-	              <li><strong>Technischer Support:</strong> Zur Diagnose von Problemen, wenn Sie uns kontaktieren und Details bereitstellen</li>
-	              <li><strong>Kommunikation:</strong> Zur Beantwortung Ihrer Anfragen</li>
+              <li>Git-Datenverkehr über HTTPS wird durch HTTPS und die Sicherheitsmaßnahmen Ihres Git-Hosts geschützt.</li>
+              <li>HTTPS-Zugangsdaten werden mit Sicherheitsfunktionen der Android-Plattform auf dem Gerät gespeichert.</li>
+              <li>OAuth-Autorisierung und Repository-Listenanfragen gehen direkt an GitHub oder GitLab. OAuth-Zugangsdaten werden auf dem Gerät mit Android Keystore verschlüsselt und aus Android-Sicherungen ausgeschlossen. Beim Trennen eines OAuth-Kontos werden dessen lokale Zugangsdaten entfernt; den Zugriff können Sie auch beim Anbieter verwalten.</li>
+              <li>SSH-Schlüssel und gespeicherte Passphrasen liegen im app-internen Speicher. GitSy fordert Sie auf, den Fingerabdruck eines unbekannten SSH-Hosts zu bestätigen, und speichert vertrauenswürdige Host-Identitäten auf dem Gerät.</li>
+              <li>GitSy betreibt keinen gehosteten Notiz-Backenddienst für synchronisierte Dateien.</li>
             </ul>
           </div>
 
           <div class="privacy-section">
-            <h2>4. Datenspeicherung und Sicherheit</h2>
-            
-	            <h3>4.1 Ihre Dateien</h3>
-            <p>
-	              Ihre synchronisierten Dateien werden an zwei Orten gespeichert:
-            </p>
-            <ul>
-	              <li><strong>Lokal auf Ihrem Gerät:</strong> Im ausgewählten Ordner und in appverwalteten Arbeitsdateien</li>
-              <li><strong>In Ihrem Git-Repository:</strong> Für Synchronisation zwischen Geräten</li>
-            </ul>
-            <p>
-	              Wir speichern Ihre synchronisierten Inhalte nicht auf unseren Servern. Sie behalten Kontrolle über 
-              Ihre Daten durch Ihren gewählten Git-Hosting-Anbieter.
-            </p>
+            <h2>5. Weitergabe und Dienstanbieter</h2>
+            <h3>5.1 Git-Hosting und OAuth</h3>
+            <p>Bei der Synchronisation sendet die App Repository-Anfragen, Authentifizierungsdaten und die für Git-Operationen benötigten Dateien an den von Ihnen konfigurierten Git-Host. Wenn Sie GitHub oder GitLab per OAuth verbinden, gehen Autorisierungs- und Repository-Listenanfragen direkt an diesen Anbieter. Für die Nutzung gelten die jeweiligen Bedingungen und Datenschutzerklärungen des Anbieters.</p>
 
-            <h3>4.2 Sicherheitsmaßnahmen</h3>
+            <h3>5.2 Website und Google Play</h3>
+            <p>Google erhält Website-Analysedaten über Google Analytics. Google Play erfasst geeignete Android-Vitals-Diagnosedaten wie in Abschnitt 2 beschrieben. Diese Dienste sind von der Git-Repository-Synchronisation getrennt.</p>
+
+            <h3>5.3 Support-E-Mail und Hosting</h3>
+            <p>Es gibt kein Kontaktformular auf der Website. Wenn Sie an <a href="mailto:support@gitsy.de">support@gitsy.de</a> schreiben, können Sie Android-Version, App-Version, Git-Anbieter und Problemdetails angeben. Das Postfach liegt auf einem privaten VDS von Linode (Akamai Cloud); VDS-Sicherungen sind deaktiviert. Support-E-Mails werden nach Bearbeitung gelöscht. E-Mail-Protokolle werden ein Jahr lang in einem privaten Speicher aufbewahrt.</p>
+
+            <h3>5.4 Rechtliche Anfragen</h3>
+            <p>Informationen können offengelegt werden, wenn dies nach geltendem Recht oder aufgrund eines gültigen rechtlichen Verfahrens erforderlich ist.</p>
+          </div>
+
+          <div class="privacy-section">
+            <h2>6. App-Steuerung und Berechtigungen</h2>
             <ul>
-	              <li>HTTPS-Git-Datenverkehr nutzt die Sicherheit von HTTPS und Ihres Git-Hosting-Anbieters</li>
-              <li>HTTPS-Anmeldedaten werden mit Plattform-Sicherheitsfunktionen sicher auf Ihrem Gerät gespeichert</li>
-              <li>Private SSH-Schlüssel und gespeicherte Passphrasen liegen in geschütztem app-privatem Speicher; GitSy fordert Sie auf, den Fingerprint eines unbekannten SSH-Hosts zu bestätigen, und speichert vertrauenswürdige Host-Identitäten auf Ihrem Gerät</li>
-              <li>OAuth-Autorisierung und Repository-Anfragen gehen direkt an den Anbieter. GitHub gewährt Zugriff über GitHub-App-Installationen auf freigegebene Repositories; GitLab fordert <code>read_api</code> und <code>write_repository</code> an. OAuth-Zugangsdaten werden auf dem Gerät mit Android Keystore verschlüsselt und aus Sicherungen ausgeschlossen. Das Trennen eines Kontos entfernt lokale Zugangsdaten; Berechtigungen können auch beim Anbieter verwaltet werden.</li>
-	              <li>Wir betreiben kein gehostetes Notiz-Backend für Ihre synchronisierten Dateien</li>
+              <li>Sie können Dateien mit Ihren bevorzugten Werkzeugen bearbeiten und das entfernte Repository bei Ihrem Git-Host verwalten.</li>
+              <li>Das Entfernen eines Projekts aus der App löscht weder die lokale Arbeitskopie noch den ausgewählten Ordner oder das entfernte Repository; siehe Abschnitt 4.1.</li>
+              <li>GitSy benötigt Internetzugriff für die Git-Synchronisation und greift auf den Ordner zu, den Sie über die Android-Systemauswahl freigeben.</li>
+              <li>Unter Android 13 und neuer kann GitSy um die Benachrichtigungsberechtigung bitten, um den Synchronisationsfortschritt anzuzeigen. Wenn Sie ablehnen oder Benachrichtigungen deaktivieren, läuft die Synchronisation weiter, aber Fortschrittsmeldungen werden nicht angezeigt.</li>
+              <li>Bei Datenschutzfragen oder -anfragen erreichen Sie uns unter <a href="mailto:privacy@gitsy.de">privacy@gitsy.de</a>.</li>
             </ul>
           </div>
 
           <div class="privacy-section">
-            <h2>5. Datenweitergabe und Offenlegung</h2>
-            <p>Wir verkaufen, tauschen oder übertragen Ihre persönlichen Informationen nicht an Dritte, außer unter folgenden Umständen:</p>
-            
-            <h3>5.1 Dienstleister</h3>
-            <p>
-              Wir können begrenzte Daten mit vertrauenswürdigen Drittanbietern teilen, die uns unterstützen bei:
-            </p>
+            <h2>7. Datenschutzhinweise von Drittanbietern</h2>
             <ul>
-	              <li>Kundensupport, wenn Sie uns direkt kontaktieren</li>
-            </ul>
-
-            <h3>5.2 Rechtliche Anforderungen</h3>
-            <p>
-              Wir können Ihre Informationen offenlegen, wenn dies gesetzlich vorgeschrieben ist oder als Antwort 
-              auf gültige rechtliche Verfahren, wie Gerichtsbeschlüsse oder Regierungsanfragen.
-            </p>
-
-            <h3>5.3 Geschäftsübertragungen</h3>
-            <p>
-              Im Falle einer Fusion, Übernahme oder des Verkaufs von Vermögenswerten können Ihre Informationen 
-              als Teil der Geschäftstransaktion übertragen werden.
-            </p>
-          </div>
-
-          <div class="privacy-section">
-            <h2>6. Ihre Rechte und Wahlmöglichkeiten</h2>
-            
-            <h3>6.1 Datenzugriff und Kontrolle</h3>
-            <ul>
-	              <li><strong>Zugriff:</strong> Sie können auf synchronisierte Dateien über den ausgewählten Ordner oder direkt über Ihr Git-Repository zugreifen</li>
-	              <li><strong>Änderung:</strong> Sie können Dateien jederzeit mit geeigneten Werkzeugen bearbeiten oder löschen</li>
-	              <li><strong>Export:</strong> Sie können Ihr Git-Repository mit Standard-Git-Werkzeugen klonen oder exportieren</li>
-	              <li><strong>Löschung:</strong> Sie können Dateien löschen und Repositories jederzeit trennen</li>
-            </ul>
-
-            <h3>6.2 App-Berechtigungen</h3>
-            <p>
-              Sie können App-Berechtigungen über Ihre Geräteeinstellungen kontrollieren:
-            </p>
-            <ul>
-              <li>Internetzugang (erforderlich für Git-Synchronisation)</li>
-	              <li>Ordnerzugriff, den Sie über Androids Systemauswahl erteilen</li>
-            </ul>
-          </div>
-
-          <div class="privacy-section">
-            <h2>7. Drittanbieter-Dienste</h2>
-            <p>
-              GitSy integriert sich mit Drittanbieter-Git-Hosting-Diensten (GitHub, GitLab usw.). 
-              Ihre Nutzung dieser Dienste unterliegt deren jeweiligen Datenschutzerklärungen:
-            </p>
-            <ul>
-              <li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" target="_blank">GitHub Datenschutzerklärung</a></li>
-              <li><a href="https://about.gitlab.com/privacy/" target="_blank">GitLab Datenschutzerklärung</a></li>
+              <li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub Privacy Statement</a></li>
+              <li><a href="https://about.gitlab.com/privacy/" target="_blank" rel="noopener noreferrer">GitLab Datenschutzerklärung</a></li>
+              <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Datenschutzerklärung</a></li>
+              <li><a href="https://play.google.com/about/developer-distribution-agreement.html" target="_blank" rel="noopener noreferrer">Google Play Developer Distribution Agreement</a></li>
             </ul>
           </div>
 
           <div class="privacy-section">
             <h2>8. Datenschutz für Kinder</h2>
-            <p>
-              GitSy ist nicht für die Nutzung durch Kinder unter 13 Jahren bestimmt. Wir sammeln wissentlich 
-              keine persönlichen Informationen von Kindern unter 13 Jahren. Wenn wir erfahren, dass wir 
-              persönliche Informationen von einem Kind unter 13 Jahren gesammelt haben, werden wir Schritte 
-              unternehmen, um solche Informationen umgehend zu löschen.
-            </p>
+            <p>GitSy richtet sich nicht an Kinder unter 13 Jahren. Wenn Sie annehmen, dass ein Kind unter 13 Jahren personenbezogene Daten an GitSy übermittelt hat, kontaktieren Sie bitte <a href="mailto:privacy@gitsy.de">privacy@gitsy.de</a>, damit der Fall geprüft werden kann.</p>
           </div>
 
           <div class="privacy-section">
-            <h2>9. Internationale Datenübertragungen</h2>
-            <p>
-              GitSy kann global genutzt werden, und Ihre Informationen können in andere Länder als Ihrem eigenen 
-              übertragen und verarbeitet werden. Wir stellen sicher, dass solche Übertragungen den geltenden 
-              Datenschutzgesetzen entsprechen und angemessene Schutzmaßnahmen implementieren.
-            </p>
+            <h2>9. Internationale Verarbeitung</h2>
+            <p>Ihr Git-Host, Google Analytics, Google Play und der Hosting-Anbieter des Support-Postfachs können Informationen gemäß ihren jeweiligen Diensten, Einstellungen und Datenschutzbedingungen verarbeiten. Verarbeitungsorte und Übertragungsbedingungen hängen von diesen Anbietern ab. GitSy gibt keine pauschale Zusicherung zu Schutzmaßnahmen für internationale Übertragungen ab.</p>
           </div>
 
           <div class="privacy-section">
-            <h2>10. Änderungen an dieser Datenschutzerklärung</h2>
-            <p>
-              Wir können diese Datenschutzerklärung von Zeit zu Zeit aktualisieren. Wir werden Sie über wesentliche 
-              Änderungen informieren durch:
-            </p>
-            <ul>
-              <li>Veröffentlichung der aktualisierten Erklärung auf unserer Website</li>
-              <li>Senden einer Benachrichtigung über die App</li>
-              <li>Aktualisierung des Datums "Zuletzt aktualisiert" oben in dieser Erklärung</li>
-            </ul>
-            <p>
-              Ihre fortgesetzte Nutzung von GitSy nach Änderungen zeigt Ihre Akzeptanz der aktualisierten Erklärung an.
-            </p>
+            <h2>10. Änderungen dieser Datenschutzerklärung</h2>
+            <p>Wir können diese Datenschutzerklärung aktualisieren. Die aktuelle Fassung und das Änderungsdatum werden auf dieser Seite veröffentlicht. Die App sendet keine In-App-Benachrichtigungen zu Änderungen dieser Datenschutzerklärung.</p>
           </div>
 
           <div class="privacy-section">
-            <h2>11. Kontaktieren Sie uns</h2>
-            <p>
-              Wenn Sie Fragen zu dieser Datenschutzerklärung oder unseren Datenschutzpraktiken haben, 
-              kontaktieren Sie uns bitte:
-            </p>
-            <div class="contact-info">
-	              <p><strong>E-Mail:</strong> <a href="mailto:privacy@gitsy.de">privacy@gitsy.de</a></p>
-	              <p><strong>Support:</strong> <a href="mailto:support@gitsy.de">support@gitsy.de</a></p>
-              <p><strong>Website:</strong> <a href="/de/contact">Kontaktseite</a></p>
-            </div>
+            <h2>11. Kontakt und Beschwerden</h2>
+            <p><strong>Betreiber:</strong> Maksim Starikov, Privatperson, Berlin, Deutschland.</p>
+            <p><strong>Datenschutz:</strong> <a href="mailto:privacy@gitsy.de">privacy@gitsy.de</a><br />
+              <strong>Support:</strong> <a href="mailto:support@gitsy.de">support@gitsy.de</a><br />
+              <strong>Website:</strong> <a href="/de/contact">Kontaktseite</a></p>
+            <p>Sie können sich mit einer Datenschutzbeschwerde an die <a href="https://www.datenschutz-berlin.de/buergerinnen-und-buerger/beschwerde/einreichen-einer-beschwerde" target="_blank" rel="noopener noreferrer">Berliner Beauftragte für Datenschutz und Informationsfreiheit</a> wenden.</p>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  
+
 </Layout>
 
 <style>

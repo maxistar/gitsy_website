@@ -17,6 +17,8 @@ export default defineConfig({
     "/updates/update-2": "/release-notes/",
     "/updates/update-3": "/release-notes/",
     "/rss.xml": "/release-notes/",
+    "/terms": "/privacy/",
+    "/ru/terms": "/ru/privacy/",
   },
   integrations: [preact()]
 });
