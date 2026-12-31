@@ -33,11 +33,11 @@ title: About Application
 
 - Synchronization can be forced by clicking "Synchronize" from the context menu
 
-- Conflicts must be resolved manually. The program is intended for note synchronization, so it won't be a problem to keep the text you consider more correct.
+- Git conflicts can occur when the same file changes in more than one place. GitSy has no interactive conflict-resolution screen; inspect and resolve conflicts with Git tools when needed.
 
-## Repository Deletion
+## Removing a Project
 
 - Select "Delete" from the context menu
-- When deleting, it's important to understand that only the local copy will be deleted, the server copy will remain and you can restore it at any time
-- Before deletion, it's recommended to synchronize your local version with the server version
+- Removing a project from GitSy removes its entry from the app. It does not delete the selected folder or the remote Git repository
+- If you want the latest remote changes in the selected folder, synchronize before removing the project
 

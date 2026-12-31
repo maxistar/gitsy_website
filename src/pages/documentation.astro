@@ -66,7 +66,6 @@ import Layout from '../layouts/Layout.astro';
               <h3>System Requirements</h3>
               <ul>
                 <li>Android 7.0+ (API level 24)</li>
-                <li>64MB free storage space</li>
                 <li>Internet connection for synchronization</li>
                 <li>Access to a Git repository (GitHub, GitLab, etc.)</li>
               </ul>
@@ -99,7 +98,7 @@ import Layout from '../layouts/Layout.astro';
               
               <div class="tip-box">
                 <h4>💡 Tip</h4>
-                <p>Make your repository private to keep your notes secure. GitSy works with both public and private repositories.</p>
+                <p>Choose public or private visibility according to the files in your repository. GitSy works with both.</p>
               </div>
               
               <h3>Step 2: Configure GitSy</h3>
@@ -229,9 +228,10 @@ import Layout from '../layouts/Layout.astro';
 	              <ul>
 	                <li>Add a repository project</li>
 	                <li>Edit repository URL and credentials</li>
-	                <li>Delete a project from GitSy</li>
+	                <li>Remove a project entry from GitSy</li>
 	                <li>Synchronize one project from the context menu</li>
 	              </ul>
+	              <p>Removing a project entry does not delete its selected folder or the remote Git repository.</p>
 	            </section>
 
 	            <section id="storage" class="doc-section">
@@ -260,9 +260,8 @@ import Layout from '../layouts/Layout.astro';
                 Conflicts happen when:
               </p>
               <ul>
-                <li>The same note is edited on multiple devices</li>
-                <li>Changes are made while offline</li>
-                <li>Network issues prevent proper synchronization</li>
+                <li>The same file is changed on multiple devices</li>
+                <li>Local and remote changes overlap</li>
               </ul>
               
 	              <div class="tip-box">

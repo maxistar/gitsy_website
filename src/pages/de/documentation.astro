@@ -67,7 +67,6 @@ import Footer from '../../components/Footer.astro';
               <h3>Systemanforderungen</h3>
               <ul>
                 <li>Android 7.0+ (API-Level 24)</li>
-                <li>64MB freier Speicherplatz</li>
                 <li>Internetverbindung für Synchronisation</li>
                 <li>Zugang zu einem Git-Repository (GitHub, GitLab, etc.)</li>
               </ul>
@@ -100,7 +99,7 @@ import Footer from '../../components/Footer.astro';
               
               <div class="tip-box">
                 <h4>💡 Tipp</h4>
-                <p>Mache dein Repository privat, um deine Notizen sicher zu halten. GitSy funktioniert sowohl mit öffentlichen als auch privaten Repositories.</p>
+                <p>Wähle die Sichtbarkeit passend zu den Dateien im Repository. GitSy funktioniert mit öffentlichen und privaten Repositories.</p>
               </div>
               
               <h3>Schritt 2: GitSy konfigurieren</h3>
@@ -235,6 +234,7 @@ import Footer from '../../components/Footer.astro';
 	                <li>Projekt aus GitSy löschen</li>
 	                <li>Ein Projekt über das Kontextmenü synchronisieren</li>
 	              </ul>
+	              <p>Beim Entfernen eines Projekts werden weder der ausgewählte Ordner noch das entfernte Git-Repository gelöscht.</p>
 	            </section>
 
 	            <section id="storage" class="doc-section">
@@ -263,9 +263,8 @@ import Footer from '../../components/Footer.astro';
                 Konflikte treten auf, wenn:
               </p>
               <ul>
-	                <li>Dieselbe Datei auf mehreren Geräten bearbeitet wird</li>
-                <li>Änderungen offline vorgenommen werden</li>
-                <li>Netzwerkprobleme eine ordnungsgemäße Synchronisation verhindern</li>
+	                <li>Dieselbe Datei auf mehreren Geräten geändert wird</li>
+                <li>Lokale und entfernte Änderungen sich überschneiden</li>
               </ul>
               
 	              <div class="tip-box">
