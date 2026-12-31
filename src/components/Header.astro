@@ -35,7 +35,7 @@ const navLinks = isRussian ? [
     <div class="container">
       <div class="nav-content">
         <a href={homePath} class="logo">
-          <span class="logo-icon">📝</span>
+          <img class="logo-icon" src="/favicon.svg" alt="" />
           GitSy
         </a>
         
@@ -100,7 +100,9 @@ const navLinks = isRussian ? [
 
   .logo-icon {
     margin-right: 0.5rem;
-    font-size: 1.75rem;
+    width: 1.75rem;
+    height: 1.75rem;
+    flex: 0 0 auto;
   }
 
   .nav-links {
